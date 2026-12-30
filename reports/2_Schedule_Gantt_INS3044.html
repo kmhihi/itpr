@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2. Project Schedule &amp; Gantt Chart — INS3044 Aurora Grand Hotel</title>
+  <style>
+    :root {
+      --ivory: #F6F5EF;
+      --forest: #536F58;
+      --champagne: #B49A70;
+      --charcoal: #30352F;
+      --critical: #B91C1C;
+      --normal: #536F58;
+      --summary: #30352F;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--ivory); color: var(--charcoal); padding: 24px; line-height: 1.45; }
+    .toolbar { max-width: 1200px; margin: 0 auto 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn { background: var(--forest); color: #fff; border: none; padding: 9px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
+    .btn-sec { background: #fff; color: var(--charcoal); border: 1px solid var(--champagne); }
+    .sheet { max-width: 1200px; margin: 0 auto; background: #fff; border: 1px solid rgba(180,154,112,0.4); border-radius: 10px; padding: 28px; box-shadow: 0 4px 20px rgba(48,53,47,0.06); }
+    h1 { font-family: Georgia, serif; font-size: 1.65rem; color: var(--charcoal); }
+    .subtitle { font-size: 0.92rem; color: #5c635a; margin-top: 4px; }
+    .legend { display: flex; gap: 20px; flex-wrap: wrap; margin: 16px 0; font-size: 0.85rem; }
+    .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+    .swatch { width: 16px; height: 10px; border-radius: 2px; display: inline-block; }
+    .diamond { width: 10px; height: 10px; background: var(--critical); transform: rotate(45deg); display: inline-block; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.82rem; }
+    th, td { border: 1px solid #d9d6cc; padding: 6px 8px; text-align: left; }
+    th { background: #EFEAE0; color: var(--charcoal); font-weight: 700; text-align: center; }
+    .col-name { min-width: 280px; }
+    .row-summary { background: #F6F5EF; font-weight: 700; }
+    .row-milestone { background: #FFFBEB; font-weight: 700; }
+    .gantt-cell { position: relative; padding: 0 !important; min-width: 340px; background: repeating-linear-gradient(to right, transparent, transparent calc(100%/12 - 1px), #eceae2 calc(100%/12)); }
+    .bar { position: absolute; top: 6px; height: 14px; border-radius: 3px; }
+    .bar-critical { background: var(--critical); }
+    .bar-normal { background: var(--normal); }
+    .bar-summary { background: var(--summary); height: 8px; top: 9px; }
+    .ms-diamond { position: absolute; top: 7px; width: 12px; height: 12px; background: var(--critical); transform: rotate(45deg) translateX(-50%); }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .sheet { box-shadow: none; border: none; padding: 12px; }
+      @page { size: landscape; margin: 10mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div>
+      <strong>INS3044 Schedule Deliverable (Exportable PDF + MS Project XML companion)</strong>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-sec" onclick="toggleLang()">EN / VI</button>
+      <button class="btn" onclick="window.print()">Print / Save as 2_Schedule.pdf</button>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <h1 id="title">Project Schedule &amp; Critical Path Gantt Chart (12 Weeks)</h1>
+    <p class="subtitle" id="sub">INS3044 IT Project Management — Topic #11: Aurora Grand Hotel Reservation &amp; Management System (Buffer: Weeks 13–14 prior to submission)</p>
+
+    <div class="legend">
+      <span class="legend-item"><span class="swatch" style="background:var(--critical)"></span> <span id="lg-crit">Critical Path (Zero Slack)</span></span>
+      <span class="legend-item"><span class="swatch" style="background:var(--normal)"></span> <span id="lg-norm">Non-Critical Task (Has Slack)</span></span>
+      <span class="legend-item"><span class="swatch" style="background:var(--summary); height:6px;"></span> <span id="lg-sum">Phase Summary</span></span>
+      <span class="legend-item"><span class="diamond"></span> <span id="lg-ms">Milestone (0 Days)</span></span>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>WBS</th>
+          <th class="col-name" id="th-task">Task Name</th>
+          <th id="th-dur">Duration</th>
+          <th id="th-pred">Pred.</th>
+          <th id="th-owner">Owner</th>
+          <th>Timeline (Weeks 1 – 12)</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <script>
+    let lang = 'en';
+    const TASKS = [
+      { id: 1, wbs: '1.0', en: 'Phase 1: Project Initiation', vi: 'Giai đoạn 1: Khởi tạo Dự án', dur: '1 wk', start: 0, span: 1, pred: '—', owner: 'TV1', type: 'summary', crit: true },
+      { id: 2, wbs: '1.1', en: 'Select Topic #11 & Assign 3 PMO Roles', vi: 'Chọn Đề tài #11 & Phân vai 3 thành viên', dur: '2 d', start: 0, span: 0.4, pred: '—', owner: 'All', type: 'task', crit: true },
+      { id: 3, wbs: '1.2', en: 'Scope Statement (In/Out) & 5 SMART Objectives', vi: 'Chốt In/Out-Scope & 5 Mục tiêu SMART', dur: '3 d', start: 0.4, span: 0.6, pred: '2', owner: 'TV1', type: 'task', crit: true },
+      { id: 4, wbs: 'M1', en: 'Milestone 1: Scope Sign-off', vi: 'Cột mốc M1: Phê duyệt Phạm vi', dur: '0 d', start: 1, span: 0, pred: '3', owner: 'All', type: 'milestone', crit: true },
+
+      { id: 5, wbs: '2.0', en: 'Phase 2: Project Management Planning (PMP)', vi: 'Giai đoạn 2: Lập Kế hoạch (PMP)', dur: '2 wks', start: 1, span: 2, pred: '4', owner: 'TV1', type: 'summary', crit: true },
+      { id: 6, wbs: '2.1', en: '3-Level WBS & MS Project Critical Schedule', vi: 'Phân rã WBS 3 cấp & Gantt MS Project', dur: '5 d', start: 1, span: 1, pred: '4', owner: 'TV1', type: 'task', crit: true },
+      { id: 7, wbs: '2.2', en: 'RACI Matrix, Infra & 60M VND Cost Baseline', vi: 'Ma trận RACI, Hạ tầng & Ngân sách 60M', dur: '4 d', start: 2, span: 0.8, pred: '6', owner: 'TV1, TV3', type: 'task', crit: false },
+      { id: 8, wbs: '2.3', en: 'Risk Register (R1–R8), Comm Plan & Trello', vi: 'Bảng Rủi ro (R1–R8), Giao tiếp & Trello', dur: '5 d', start: 2, span: 1, pred: '6', owner: 'TV1, TV2', type: 'task', crit: true },
+      { id: 9, wbs: 'M2', en: 'Milestone 2: PMP Baseline Approved', vi: 'Cột mốc M2: Chốt Kế hoạch PMP', dur: '0 d', start: 3, span: 0, pred: '7, 8', owner: 'All', type: 'milestone', crit: true },
+
+      { id: 10, wbs: '3.0', en: 'Phase 3: Web Prototype Design & Implementation', vi: 'Giai đoạn 3: Thiết kế & Xây dựng Prototype Web', dur: '5 wks', start: 3, span: 5, pred: '9', owner: 'TV2, TV3', type: 'summary', crit: true },
+      { id: 11, wbs: '3.1', en: 'User Flow, 4-Tier Room Model & Luxury UI', vi: 'User Flow, Mô hình 4 hạng phòng & UI Luxury', dur: '1 wk', start: 3, span: 1, pred: '9', owner: 'TV2, TV3', type: 'task', crit: true },
+      { id: 12, wbs: '3.2.1', en: 'Guest Search UI & Real-Time Availability (4 Tiers)', vi: 'Giao diện Tìm kiếm & Kiểm tra Phòng trống (4 hạng)', dur: '1.6 wks', start: 4, span: 1.6, pred: '11', owner: 'TV2', type: 'task', crit: true },
+      { id: 13, wbs: '3.2.2', en: 'Automated Booking Modal, Invoice & My Bookings', vi: 'Đặt phòng Tự động, Xuất Hóa đơn & Đơn của tôi', dur: '1 wk', start: 5.6, span: 1, pred: '12', owner: 'TV2', type: 'task', crit: true },
+      { id: 14, wbs: '3.2.3', en: 'Front-Desk Dashboard (Check-in/out & Revenue)', vi: 'Bảng Lễ tân (Check-in/out, Sơ đồ & Doanh thu)', dur: '1.4 wks', start: 6.6, span: 1.4, pred: '13', owner: 'TV2', type: 'task', crit: true },
+      { id: 15, wbs: '3.3.1', en: 'Browser Persistence (localStorage) & 12-Room Seed', vi: 'Lưu trữ Trình duyệt (localStorage) & Dữ liệu 12 phòng', dur: '0.6 wks', start: 4, span: 0.6, pred: '11', owner: 'TV3', type: 'task', crit: false },
+      { id: 16, wbs: '3.3.2', en: 'Overlap Guard (No Double-Booking) & VAT Billing', vi: 'Logic Chống Đặt trùng & Tính VAT/Phí dịch vụ', dur: '1.8 wks', start: 4.6, span: 1.8, pred: '15', owner: 'TV3', type: 'task', crit: false },
+      { id: 17, wbs: '3.3.3', en: 'Front-Desk Logic, Maintenance & Demo Reset', vi: 'Xử lý Lễ tân, Bảo trì Phòng & Nút Reset Demo', dur: '1.4 wks', start: 6.6, span: 1.4, pred: '13, 16', owner: 'TV3', type: 'task', crit: true },
+      { id: 18, wbs: 'M3', en: 'Milestone 3: Code Freeze', vi: 'Cột mốc M3: Đóng băng Mã nguồn', dur: '0 d', start: 8, span: 0, pred: '14, 17', owner: 'TV2, TV3', type: 'milestone', crit: true },
+
+      { id: 19, wbs: '4.0', en: 'Phase 4: QA Testing & Responsive Check', vi: 'Giai đoạn 4: Kiểm thử QA & Sửa lỗi', dur: '2 wks', start: 8, span: 2, pred: '18', owner: 'TV3', type: 'summary', crit: true },
+      { id: 20, wbs: '4.1', en: 'Run 8 Prototype QA Scenarios (TC01–TC08) & UI Check', vi: 'Chạy 8 Kịch bản Kiểm thử (TC01–TC08) & Giao diện', dur: '1 wk', start: 8, span: 1, pred: '18', owner: 'TV3, TV1', type: 'task', crit: true },
+      { id: 21, wbs: '4.2', en: 'Fix Defects & Verify Static GitHub Pages Run', vi: 'Sửa lỗi & Kiểm tra Chạy Tĩnh (GitHub Pages / .ZIP)', dur: '1 wk', start: 9, span: 1, pred: '20', owner: 'TV2, TV3', type: 'task', crit: true },
+      { id: 22, wbs: 'M4', en: 'Milestone 4: QA Sign-off', vi: 'Cột mốc M4: Đạt chuẩn Chất lượng', dur: '0 d', start: 10, span: 0, pred: '21', owner: 'TV3', type: 'milestone', crit: true },
+
+      { id: 23, wbs: '5.0', en: 'Phase 5: Final Report, Handover & Slides', vi: 'Giai đoạn 5: Báo cáo, Bàn giao & Thuyết trình', dur: '2 wks', start: 10, span: 2, pred: '22', owner: 'All', type: 'summary', crit: true },
+      { id: 24, wbs: '5.1', en: 'Finalize PMP Report (PDF), Schedule & Deploy Guide', vi: 'Hoàn thiện Báo cáo PMP, Lịch & Hướng dẫn Deploy', dur: '1 wk', start: 10, span: 1, pred: '22', owner: 'TV1, TV2', type: 'task', crit: true },
+      { id: 25, wbs: '5.2', en: 'Design 14 Slides, Rehearse 15-Min Demo & Zip', vi: 'Làm 14 Slide, Diễn tập 15p & Đóng gói .ZIP', dur: '1 wk', start: 11, span: 1, pred: '24', owner: 'All', type: 'task', crit: true },
+      { id: 26, wbs: 'M5', en: 'Milestone 5: Final Submission Ready', vi: 'Cột mốc M5: Sẵn sàng Nộp bài (.ZIP)', dur: '0 d', start: 12, span: 0, pred: '25', owner: 'All', type: 'milestone', crit: true }
+    ];
+
+    function render() {
+      const tbody = document.getElementById('tbody');
+      tbody.innerHTML = TASKS.map(t => {
+        const cls = t.type === 'summary' ? 'row-summary' : (t.type === 'milestone' ? 'row-milestone' : '');
+        const leftPct = (t.start / 12) * 100;
+        const widthPct = Math.max(1.2, (t.span / 12) * 100);
+        const visual = t.type === 'milestone'
+          ? `<span class="ms-diamond" style="left:${leftPct}%"></span>`
+          : `<span class="bar ${t.type === 'summary' ? 'bar-summary' : (t.crit ? 'bar-critical' : 'bar-normal')}" style="left:${leftPct}%; width:${widthPct}%"></span>`;
+
+        return `<tr class="${cls}">
+          <td style="text-align:center">${t.id}</td>
+          <td style="text-align:center">${t.wbs}</td>
+          <td>${lang === 'en' ? t.en : t.vi}</td>
+          <td style="text-align:center">${t.dur}</td>
+          <td style="text-align:center">${t.pred}</td>
+          <td style="text-align:center">${t.owner}</td>
+          <td class="gantt-cell">${visual}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function toggleLang() {
+      lang = lang === 'en' ? 'vi' : 'en';
+      document.getElementById('title').textContent = lang === 'en'
+        ? 'Project Schedule & Critical Path Gantt Chart (12 Weeks)'
+        : 'Bảng Tiến Độ & Biểu Đồ Gantt Đường Găng (12 Tuần)';
+      document.getElementById('th-task').textContent = lang === 'en' ? 'Task Name' : 'Tên công việc';
+      document.getElementById('th-dur').textContent = lang === 'en' ? 'Duration' : 'Thời lượng';
+      document.getElementById('th-pred').textContent = lang === 'en' ? 'Pred.' : 'Phụ thuộc';
+      document.getElementById('th-owner').textContent = lang === 'en' ? 'Owner' : 'Phụ trách';
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>

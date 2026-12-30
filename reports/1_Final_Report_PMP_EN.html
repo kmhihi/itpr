@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1. Final Project Management Plan (PMP) — INS3044 Aurora Grand Hotel</title>
+  <style>
+    :root {
+      --ivory: #F6F5EF;
+      --forest: #536F58;
+      --champagne: #B49A70;
+      --charcoal: #30352F;
+      --muted: #5A6158;
+      --border: #DDD8CA;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--ivory);
+      color: var(--charcoal);
+      line-height: 1.6;
+      font-size: 14.5px;
+      padding: 24px;
+    }
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--charcoal);
+      color: var(--ivory);
+      padding: 12px 18px;
+      border-radius: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      background: var(--forest);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .report {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 46px 52px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 4px 24px rgba(48,53,47,0.06);
+    }
+    .cover {
+      border: 2px solid var(--champagne);
+      padding: 44px 36px;
+      text-align: center;
+      margin-bottom: 36px;
+      background: linear-gradient(180deg, #FAF9F5 0%, #FFFFFF 100%);
+      page-break-after: always;
+    }
+    .cover .course { font-size: 0.95rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--forest); font-weight: 700; }
+    .cover h1 { font-family: Georgia, serif; font-size: 2.05rem; margin: 18px 0 10px; color: var(--charcoal); }
+    .cover h2 { font-family: Georgia, serif; font-size: 1.2rem; font-weight: 500; color: #7C6643; margin-bottom: 26px; }
+    .meta-box { text-align: left; max-width: 680px; margin: 20px auto 0; background: #fff; border: 1px solid var(--border); padding: 18px 22px; border-radius: 6px; }
+    .meta-box p { margin-bottom: 6px; font-size: 0.92rem; text-align: left; }
+    h2.sec-title {
+      font-family: Georgia, serif;
+      font-size: 1.44rem;
+      color: var(--charcoal);
+      border-bottom: 2px solid var(--champagne);
+      padding-bottom: 6px;
+      margin: 32px 0 14px;
+      page-break-after: avoid;
+    }
+    h3 { font-family: Georgia, serif; font-size: 1.12rem; color: var(--forest); margin: 20px 0 8px; page-break-after: avoid; }
+    p { margin-bottom: 10px; text-align: justify; }
+    ul, ol { margin: 8px 0 14px 22px; }
+    li { margin-bottom: 5px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 0.85rem; }
+    thead { display: table-header-group; }
+    tr { page-break-inside: avoid; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; vertical-align: top; text-align: left; }
+    th { background: #EFEAE0; color: var(--charcoal); font-weight: 700; }
+    .figure {
+      margin: 18px 0 24px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #FAF9F5;
+      page-break-inside: avoid;
+    }
+    .figure-cap { text-align: center; font-size: 0.84rem; font-style: italic; color: var(--muted); margin-top: 8px; }
+    .callout {
+      border-left: 4px solid var(--forest);
+      background: #EDF4EF;
+      padding: 12px 16px;
+      margin: 14px 0;
+      font-size: 0.9rem;
+      page-break-inside: avoid;
+    }
+    .toc-row { display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding: 5px 0; font-size: 0.92rem; }
+    code { background: #F1EFE8; padding: 1px 5px; border-radius: 4px; font-size: 0.84em; }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11pt; }
+      .toolbar { display: none; }
+      .report { border: none; box-shadow: none; padding: 14px 18px; max-width: 100%; }
+      .sec-break { page-break-before: always; }
+      @page { size: A4; margin: 14mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span><strong>INS3044 Official Final Report (EN)</strong> — Press Print / Save as PDF to generate <code>1_Final_Report.pdf</code></span>
+    <button class="btn" onclick="window.print()">Print / Export PDF</button>
+  </div>
+
+  <div class="report">
+    <!-- COVER PAGE -->
+    <section class="cover">
+      <p class="course">INS3044 — IT Project Management • Final Project Report</p>
+      <h1>PROJECT MANAGEMENT OF HOTEL BOOKING SYSTEM — AURORA GRAND HOTEL</h1>
+      <h2>Topic #11: Hotel Reservation and Booking System<br/>PMO Governance &amp; Browser-Based Web Prototype (4 Categories • 3 Core Functions)</h2>
+
+      <div class="meta-box">
+        <p><strong>University / Faculty:</strong> [Enter Your University &amp; Faculty Name]</p>
+        <p><strong>Course Code &amp; Title:</strong> INS3044 — IT Project Management</p>
+        <p><strong>Instructor:</strong> [Enter Instructor Full Name]</p>
+        <p><strong>Hotel Brand &amp; Location:</strong> Aurora Grand Hotel — So 1 Trinh Van Bo, Xuan Phuong, Hanoi</p>
+        <p><strong>Submission Package (.ZIP):</strong> 1_Final_Report.pdf | 2_Schedule (XML/PDF) | 3_Prototype (Static Web) | 4_Presentation_Slides</p>
+      </div>
+
+      <table style="margin-top:22px;">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Student Full Name</th>
+            <th>Student ID</th>
+            <th>PMO Role &amp; Responsibilities</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align:center;">1</td>
+            <td><strong>Kim Anh</strong> (<code>TV1</code>)</td>
+            <td style="text-align:center;">[MSSV 1]</td>
+            <td>Project Manager (PM) &amp; Business Analyst (BA) — 120h</td>
+          </tr>
+          <tr>
+            <td style="text-align:center;">2</td>
+            <td><strong>Kim Ngan</strong> (<code>TV2</code>)</td>
+            <td style="text-align:center;">[MSSV 2]</td>
+            <td>UI/UX Designer &amp; Frontend Lead — 120h</td>
+          </tr>
+          <tr>
+            <td style="text-align:center;">3</td>
+            <td><strong>Quynh Huong</strong> (<code>TV3</code>)</td>
+            <td style="text-align:center;">[MSSV 3]</td>
+            <td>App Logic Developer &amp; QA Lead — 120h</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="text-align:center;margin-top:18px;font-size:0.86rem;color:#666;">Hanoi, December 2026</p>
+    </section>
+
+    <!-- TABLE OF CONTENTS -->
+    <section class="sec-break">
+      <h2 class="sec-title">TABLE OF CONTENTS &amp; LIST OF FIGURES</h2>
+      <div class="toc-row"><span><strong>Chapter 1.</strong> Project Overview, SMART Objectives &amp; Scope Statement</span><span>Criterion 1</span></div>
+      <div class="toc-row"><span><strong>Chapter 2.</strong> 3-Level Work Breakdown Structure (WBS) &amp; Dictionary</span><span>Criterion 2</span></div>
+      <div class="toc-row"><span><strong>Chapter 3.</strong> Schedule Planning, 480h Critical Path &amp; Milestones (M1–M5)</span><span>Criterion 3</span></div>
+      <div class="toc-row"><span><strong>Chapter 4.</strong> Resource Organization (RACI) &amp; 60M VND Bottom-Up Budget</span><span>Criterion 4</span></div>
+      <div class="toc-row"><span><strong>Chapter 5.</strong> Risk Management Plan, Heatmap &amp; Change Control (CCB)</span><span>Criterion 5</span></div>
+      <div class="toc-row"><span><strong>Chapter 6.</strong> Communication Plan &amp; Execution Evidence (Trello &amp; Google Sheet)</span><span>Criterion 6</span></div>
+      <div class="toc-row"><span><strong>Chapter 7.</strong> Static Web Prototype (Zero SQL) &amp; QA Testing (TC01–TC08)</span><span>Criterion 7</span></div>
+      <div class="toc-row"><span><strong>Chapter 8.</strong> Management Challenges, Lessons Learned &amp; References</span><span>Criterion 8</span></div>
+
+      <h3 style="margin-top:18px;">List of Visual Diagrams (6 Embedded Inline Vector Figures)</h3>
+      <ul>
+        <li><strong>Figure 1:</strong> 3-Level Work Breakdown Structure Tree (WBS 1.0 – 5.2).</li>
+        <li><strong>Figure 2:</strong> 12-Week Critical Path Schedule &amp; Gantt Chart (480h, M1–M5).</li>
+        <li><strong>Figure 3:</strong> 3-Member PMO Responsibility &amp; 360-Hour Allocation Diagram.</li>
+        <li><strong>Figure 4:</strong> Cumulative Cost Baseline S-Curve (52.0M PV / 60.0M Baseline).</li>
+        <li><strong>Figure 5:</strong> 3×3 Qualitative Risk Heatmap (Risks R1–R8).</li>
+        <li><strong>Figure 6:</strong> Static Web Prototype Architecture (3 Core Functions &amp; Overlap Guard).</li>
+      </ul>
+    </section>
+
+    <!-- CHAPTER 1 -->
+    <section class="sec-break">
+      <h2 class="sec-title">CHAPTER 1. PROJECT OVERVIEW, SMART OBJECTIVES &amp; SCOPE</h2>
+      <h3>1.1 Project Description</h3>
+      <p>
+        This project involves developing an online hotel booking and management system for a medium-sized hotel (<strong>Aurora Grand Hotel</strong>, So 1 Trinh Van Bo, Xuan Phuong, Hanoi) featuring <strong>four room categories</strong> (<em>Standard, Superior, Deluxe, Suite</em> across 12 rooms <code>P101–P403</code>). The system is designed to replace manual booking processes — previously handled via phone and Excel — which were prone to double-bookings and time-consuming manual invoicing. Acting as the <strong>Project Management Office (PMO)</strong>, the team oversaw the planning and development of a browser-based web prototype incorporating <strong>three core functions</strong>: (1) real-time room search and availability checks; (2) automated booking and invoicing; and (3) a front-desk dashboard (for check-ins, check-outs, and revenue reporting). This solution enables booking requests to be processed in <strong>under two minutes</strong> and eliminates the risk of double-bookings.
+      </p>
+
+      <h3>1.2 SMART Project Objectives</h3>
+      <table>
+        <thead><tr><th>Dimension</th><th>Measurable PMO Commitment</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Specific</strong></td><td>Deliver complete INS3044 PMP governance documentation plus a static browser-ready web prototype (<code>docs/3_Prototype/</code>) implementing all 3 core functions across 4 room categories without requiring external SQL server setup.</td></tr>
+          <tr><td><strong>Measurable</strong></td><td>Manage 12 rooms (<code>P101–P403</code>); process bookings &amp; invoices in <strong>&lt; 2 minutes</strong>; achieve <strong>0 double-bookings</strong>; pass <strong>8/8 functional QA tests (<code>TC01–TC08</code>)</strong> with zero console errors.</td></tr>
+          <tr><td><strong>Achievable</strong></td><td>Completed by 3 members (Kim Anh, Kim Ngan, Quynh Huong) within <strong>360 labor hours</strong> (120h/member) using clean HTML5, CSS3, JavaScript, and <code>localStorage</code>.</td></tr>
+          <tr><td><strong>Relevant</strong></td><td>Satisfies all 8 INS3044 Rubric criteria, enforces transparent billing breakdown, and displays mandatory illustrative room photo notices.</td></tr>
+          <tr><td><strong>Time-bound</strong></td><td>Completed in <strong>12 execution weeks (W1–W12)</strong> plus a <strong>2-week buffer (W13–W14)</strong> ahead of the Week 14 MS Teams deadline.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>1.3 Scope Statement (In-Scope &amp; Out-of-Scope)</h3>
+      <ul>
+        <li><strong>In-Scope:</strong> Zero-SQL static prototype runnable via double-click <code>.ZIP</code> or <strong>GitHub Pages</strong>: (1) real-time 4-category search with half-open <code>[checkIn, checkOut)</code> availability checks; (2) automated booking &amp; printable invoicing (Subtotal + 10% VAT + 5% Fee) in &lt; 2 minutes; (3) front-desk dashboard (Check-in/Check-out, Maintenance, Paid Revenue KPI, Demo Reset); full INS3044 PMP pack.</li>
+        <li><strong>Out-of-Scope:</strong> External SQL database server installation, real production bank merchant transactions, native iOS/Android mobile apps, external OTA synchronization, and physical IoT smart locks.</li>
+      </ul>
+    </section>
+
+    <!-- CHAPTER 2 -->
+    <section class="sec-break">
+      <h2 class="sec-title">CHAPTER 2. 3-LEVEL WORK BREAKDOWN STRUCTURE (WBS)</h2>
+      <div class="figure">
+        <svg viewBox="0 0 880 340" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3-Level WBS Diagram">
+          <rect width="880" height="340" fill="#FAF9F5" />
+          <rect x="235" y="14" width="410" height="38" rx="6" fill="#30352F" />
+          <text x="440" y="38" text-anchor="middle" fill="#F6F5EF" font-size="12" font-weight="bold">0.0 AURORA GRAND HOTEL PMO (360 Hrs • 60M VND Baseline)</text>
+          <line x1="440" y1="52" x2="440" y2="74" stroke="#B49A70" stroke-width="2" />
+          <line x1="88" y1="74" x2="792" y2="74" stroke="#B49A70" stroke-width="2" />
+          <line x1="88" y1="74" x2="88" y2="92" stroke="#B49A70" stroke-width="2" />
+          <line x1="264" y1="74" x2="264" y2="92" stroke="#B49A70" stroke-width="2" />
+          <line x1="440" y1="74" x2="440" y2="92" stroke="#B49A70" stroke-width="2" />
+          <line x1="616" y1="74" x2="616" y2="92" stroke="#B49A70" stroke-width="2" />
+          <line x1="792" y1="74" x2="792" y2="92" stroke="#B49A70" stroke-width="2" />
+
+          <rect x="12" y="92" width="152" height="38" rx="5" fill="#536F58" />
+          <text x="88" y="109" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">1.0 Initiation</text>
+          <text x="88" y="123" text-anchor="middle" fill="#DCE8DF" font-size="10">Week 1 • M1</text>
+
+          <rect x="188" y="92" width="152" height="38" rx="5" fill="#536F58" />
+          <text x="264" y="109" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">2.0 Analysis &amp; Plan</text>
+          <text x="264" y="123" text-anchor="middle" fill="#DCE8DF" font-size="10">Weeks 2–3 • M2</text>
+
+          <rect x="364" y="92" width="152" height="38" rx="5" fill="#536F58" />
+          <text x="440" y="109" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">3.0 Static Prototype</text>
+          <text x="440" y="123" text-anchor="middle" fill="#DCE8DF" font-size="10">Weeks 4–8 • M3</text>
+
+          <rect x="540" y="92" width="152" height="38" rx="5" fill="#536F58" />
+          <text x="616" y="109" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">4.0 QA &amp; Portability</text>
+          <text x="616" y="123" text-anchor="middle" fill="#DCE8DF" font-size="10">Weeks 9–10 • M4</text>
+
+          <rect x="716" y="92" width="152" height="38" rx="5" fill="#536F58" />
+          <text x="792" y="109" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">5.0 Pack &amp; Defense</text>
+          <text x="792" y="123" text-anchor="middle" fill="#DCE8DF" font-size="10">Weeks 11–12 • M5</text>
+
+          <rect x="12" y="146" width="152" height="170" rx="5" fill="#fff" stroke="#DDD8CA" />
+          <text x="20" y="165" fill="#30352F" font-size="10.2" font-weight="600">1.1 Project Charter</text>
+          <text x="20" y="185" fill="#30352F" font-size="10.2" font-weight="600">1.2 RACI &amp; Budget</text>
+          <text x="20" y="205" fill="#30352F" font-size="10.2" font-weight="600">1.3 Scope &amp; WBS</text>
+          <text x="20" y="225" fill="#30352F" font-size="10.2" font-weight="600">1.4 XML &amp; Trello Setup</text>
+          <text x="20" y="250" fill="#7C6643" font-size="10" font-weight="700">M1: Scope Sign-off</text>
+
+          <rect x="188" y="146" width="152" height="170" rx="5" fill="#fff" stroke="#DDD8CA" />
+          <text x="196" y="165" fill="#30352F" font-size="10.2" font-weight="600">2.1 3-Function SRS</text>
+          <text x="196" y="185" fill="#30352F" font-size="10.2" font-weight="600">2.2 4-Tier Room Model</text>
+          <text x="196" y="205" fill="#30352F" font-size="10.2" font-weight="600">2.3 Front-Desk Flows</text>
+          <text x="196" y="225" fill="#30352F" font-size="10.2" font-weight="600">2.4 Luxury UI System</text>
+          <text x="196" y="245" fill="#30352F" font-size="10.2" font-weight="600">2.5 Overlap Guard Rule</text>
+          <text x="196" y="268" fill="#7C6643" font-size="10" font-weight="700">M2: PMP Approved</text>
+
+          <rect x="364" y="146" width="152" height="170" rx="5" fill="#fff" stroke="#DDD8CA" />
+          <text x="372" y="165" fill="#30352F" font-size="10.2" font-weight="600">3.1 localStorage &amp; Seed</text>
+          <text x="372" y="185" fill="#30352F" font-size="10.2" font-weight="600">3.2 Overlap &amp; VAT Logic</text>
+          <text x="372" y="205" fill="#30352F" font-size="10.2" font-weight="600">3.3 4-Tier Search UI</text>
+          <text x="372" y="225" fill="#30352F" font-size="10.2" font-weight="600">3.4 &lt;2-Min Invoicing</text>
+          <text x="372" y="245" fill="#30352F" font-size="10.2" font-weight="600">3.5 Front-Desk Portal</text>
+          <text x="372" y="265" fill="#30352F" font-size="10.2" font-weight="600">3.6 EN/VI &amp; Responsive</text>
+          <text x="372" y="285" fill="#7C6643" font-size="10" font-weight="700">M3: Code Freeze</text>
+
+          <rect x="540" y="146" width="152" height="170" rx="5" fill="#fff" stroke="#DDD8CA" />
+          <text x="548" y="165" fill="#30352F" font-size="10.2" font-weight="600">4.1 8 QA Tests TC01–08</text>
+          <text x="548" y="185" fill="#30352F" font-size="10.2" font-weight="600">4.2 Responsive Check</text>
+          <text x="548" y="205" fill="#30352F" font-size="10.2" font-weight="600">4.3 GitHub Pages Check</text>
+          <text x="548" y="225" fill="#30352F" font-size="10.2" font-weight="600">4.4 Defect Fixes</text>
+          <text x="548" y="250" fill="#7C6643" font-size="10" font-weight="700">M4: QA Sign-off</text>
+
+          <rect x="716" y="146" width="152" height="170" rx="5" fill="#fff" stroke="#DDD8CA" />
+          <text x="724" y="165" fill="#30352F" font-size="10.2" font-weight="600">5.1 PMP Report &amp; Sheet</text>
+          <text x="724" y="185" fill="#30352F" font-size="10.2" font-weight="600">5.2 14 Slides &amp; .ZIP</text>
+          <text x="724" y="210" fill="#7C6643" font-size="10" font-weight="700">M5: Submit W14</text>
+        </svg>
+        <div class="figure-cap">Figure 1. 3-Level Work Breakdown Structure (WBS) — Aurora Grand Hotel PMO</div>
+      </div>
+
+      <h3>2.1 WBS Dictionary Summary</h3>
+      <table>
+        <thead><tr><th>WBS</th><th>Work Package</th><th>Lead</th><th>Deliverable &amp; Acceptance Criteria</th></tr></thead>
+        <tbody>
+          <tr><td>1.1–1.4</td><td>Initiation &amp; Baseline Setup</td><td>Kim Anh (TV1)</td><td>Charter, RACI, Scope In/Out, XML Schedule &amp; 18-card Trello Board.</td></tr>
+          <tr><td>2.1–2.5</td><td>Business Analysis &amp; Design</td><td>All Members</td><td>3-function SRS, 4-tier room model, Luxury UI &amp; overlap guard rule.</td></tr>
+          <tr><td>3.1–3.6</td><td>Zero-SQL Static Web Prototype</td><td>Kim Ngan (TV2), Quynh Huong (TV3)</td><td><code>docs/3_Prototype/</code> runnable via browser (<code>localStorage</code>) with Reset Demo.</td></tr>
+          <tr><td>4.1–4.4</td><td>Functional QA &amp; Static Hosting</td><td>Quynh Huong (TV3), Kim Ngan (TV2)</td><td>8/8 tests (<code>TC01–TC08</code>), clean Console, runnable from <code>.ZIP</code> &amp; GitHub Pages.</td></tr>
+          <tr><td>5.1–5.2</td><td>Final PMP Report &amp; Defense</td><td>All Members</td><td>EN/VI Reports, live Google Sheet (360h), 14 Slides &amp; 4-item <code>.ZIP</code>.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CHAPTER 3 -->
+    <section class="sec-break">
+      <h2 class="sec-title">CHAPTER 3. SCHEDULE, 480H CRITICAL PATH &amp; MILESTONES</h2>
+      <p>The schedule in <code>2_Schedule_INS3044.xml</code> organizes <strong>26 rows</strong> across <strong>12 execution weeks (480 schedule hours)</strong> plus a <strong>2-week buffer (W13–W14)</strong>.</p>
+      <div class="figure">
+        <svg viewBox="0 0 880 355" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="12-Week Critical Path Gantt Chart">
+          <rect width="880" height="355" fill="#FAF9F5" />
+          <text x="20" y="24" fill="#30352F" font-size="11.5" font-weight="bold">12-Week Schedule &amp; Critical Path (Red = Critical 0h Slack | Green = +8h Float)</text>
+          <g font-size="10" fill="#5A6158" font-weight="700">
+            <text x="315" y="48">W1</text><text x="357" y="48">W2</text><text x="399" y="48">W3</text><text x="441" y="48">W4</text>
+            <text x="483" y="48">W5</text><text x="525" y="48">W6</text><text x="567" y="48">W7</text><text x="609" y="48">W8</text>
+            <text x="651" y="48">W9</text><text x="691" y="48">W10</text><text x="733" y="48">W11</text><text x="775" y="48">W12</text>
+            <text x="815" y="48" fill="#536F58">W13-14</text>
+          </g>
+          <line x1="305" y1="54" x2="860" y2="54" stroke="#DDD8CA" />
+          <text x="16" y="75" font-size="10.2" fill="#30352F">1.1–1.2 Initiation, Scope &amp; SMART [Critical]</text>
+          <rect x="305" y="63" width="42" height="16" rx="3" fill="#B84A39" />
+          <text x="16" y="100" font-size="10.2" fill="#30352F">2.1 3-Level WBS &amp; CPM Schedule [Critical]</text>
+          <rect x="347" y="88" width="42" height="16" rx="3" fill="#B84A39" />
+          <text x="16" y="125" font-size="10.2" fill="#30352F">2.2–2.3 Budget 60M (+8h), Risks &amp; Trello [Critical]</text>
+          <rect x="389" y="113" width="42" height="16" rx="3" fill="#B84A39" />
+          <text x="16" y="150" font-size="10.2" fill="#30352F">3.1 User Flow, 4-Tier Model &amp; Luxury UI [Critical]</text>
+          <rect x="431" y="138" width="42" height="16" rx="3" fill="#B84A39" />
+          <text x="16" y="175" font-size="10.2" fill="#30352F">3.2.1–3.2.2 Search UI &amp; &lt;2m Invoicing [Critical]</text>
+          <rect x="473" y="163" width="110" height="16" rx="3" fill="#B84A39" />
+          <text x="16" y="200" font-size="10.2" fill="#30352F">3.3.1–3.3.2 localStorage, Overlap &amp; VAT (+8h)</text>
+          <rect x="473" y="188" width="100" height="16" rx="3" fill="#536F58" />
+          <text x="16" y="225" font-size="10.2" fill="#30352F">3.2.3 &amp; 3.3.3 Front-Desk &amp; Demo Reset [Critical]</text>
+          <rect x="583" y="213" width="58" height="16" rx="3" fill="#B84A39" />
+          <text x="16" y="250" font-size="10.2" fill="#30352F">4.1–4.2 8 QA Tests &amp; Static Hosting [Critical]</text>
+          <rect x="641" y="238" width="84" height="16" rx="3" fill="#B84A39" />
+          <text x="16" y="275" font-size="10.2" fill="#30352F">5.1–5.2 Reports, Sheet, Slides &amp; .ZIP [Critical]</text>
+          <rect x="725" y="263" width="84" height="16" rx="3" fill="#B84A39" />
+          <text x="16" y="305" font-size="10.2" fill="#536F58" font-weight="bold">Buffer &amp; Week 14 MS Teams Submission</text>
+          <rect x="809" y="293" width="52" height="16" rx="3" fill="#DCE8DF" stroke="#536F58" stroke-dasharray="3 2" />
+          <polygon points="347,56 353,62 347,68 341,62" fill="#B49A70" />
+          <polygon points="431,106 437,112 431,118 425,112" fill="#B49A70" />
+          <polygon points="641,206 647,212 641,218 635,212" fill="#B49A70" />
+          <polygon points="725,231 731,237 725,243 719,237" fill="#B49A70" />
+          <polygon points="809,256 815,262 809,268 803,262" fill="#B49A70" />
+        </svg>
+        <div class="figure-cap">Figure 2. 12-Week Gantt Chart, 480h Critical Path &amp; Milestones M1–M5</div>
+      </div>
+
+      <p><strong>Critical Path (0h Total Slack):</strong> <code>1.1 → 1.2 → M1 → 2.1 → 2.3 → M2 → 3.1 → 3.2.1 → 3.2.2 → 3.2.3 (// 3.3.3) → M3 → 4.1 → 4.2 → M4 → 5.1 → 5.2 → M5</code>. Branches <code>2.2</code> and <code>3.3.1–3.3.2</code> carry <code>+8h</code> (1-day) slack.</p>
+    </section>
+
+    <!-- CHAPTER 4 -->
+    <section class="sec-break">
+      <h2 class="sec-title">CHAPTER 4. TEAM ALLOCATION, RACI &amp; 60M VND COST BASELINE</h2>
+      <div class="figure">
+        <svg viewBox="0 0 880 235" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3-Member Responsibility Diagram">
+          <rect width="880" height="235" fill="#FAF9F5" />
+          <rect x="290" y="12" width="300" height="34" rx="6" fill="#30352F" />
+          <text x="440" y="34" text-anchor="middle" fill="#F6F5EF" font-size="12" font-weight="bold">PMO TEAM STRUCTURE (360 Total Hours)</text>
+          <line x1="440" y1="46" x2="440" y2="66" stroke="#B49A70" stroke-width="2" />
+          <line x1="150" y1="66" x2="730" y2="66" stroke="#B49A70" stroke-width="2" />
+          <line x1="150" y1="66" x2="150" y2="82" stroke="#B49A70" stroke-width="2" />
+          <line x1="440" y1="66" x2="440" y2="82" stroke="#B49A70" stroke-width="2" />
+          <line x1="730" y1="66" x2="730" y2="82" stroke="#B49A70" stroke-width="2" />
+
+          <rect x="25" y="82" width="250" height="135" rx="6" fill="#fff" stroke="#536F58" stroke-width="2" />
+          <text x="150" y="104" text-anchor="middle" fill="#536F58" font-size="11.5" font-weight="bold">TV1: Kim Anh (PM &amp; BA)</text>
+          <text x="150" y="122" text-anchor="middle" fill="#7C6643" font-size="10.2" font-weight="bold">120 Hours • 18,000,000 VND</text>
+          <text x="40" y="144" fill="#30352F" font-size="10">• Charter, Scope &amp; 3-Level WBS</text>
+          <text x="40" y="162" fill="#30352F" font-size="10">• MS Project 480h CPM Schedule</text>
+          <text x="40" y="180" fill="#30352F" font-size="10">• RACI, 60M Budget &amp; Risks</text>
+          <text x="40" y="198" fill="#30352F" font-size="10">• Trello, Sheet, Reports &amp; Slides</text>
+
+          <rect x="315" y="82" width="250" height="135" rx="6" fill="#fff" stroke="#B49A70" stroke-width="2" />
+          <text x="440" y="104" text-anchor="middle" fill="#536F58" font-size="11.5" font-weight="bold">TV2: Kim Ngan (UI/UX &amp; FE)</text>
+          <text x="440" y="122" text-anchor="middle" fill="#7C6643" font-size="10.2" font-weight="bold">120 Hours • 14,400,000 VND</text>
+          <text x="330" y="144" fill="#30352F" font-size="10">• Luxury Boutique Design System</text>
+          <text x="330" y="162" fill="#30352F" font-size="10">• 4-Category Real-Time Search UI</text>
+          <text x="330" y="180" fill="#30352F" font-size="10">• &lt;2-Min Booking &amp; Print Invoice</text>
+          <text x="330" y="198" fill="#30352F" font-size="10">• Front-Desk UI &amp; EN/VI Toggle</text>
+
+          <rect x="605" y="82" width="250" height="135" rx="6" fill="#fff" stroke="#30352F" stroke-width="2" />
+          <text x="730" y="104" text-anchor="middle" fill="#536F58" font-size="11.5" font-weight="bold">TV3: Quynh Huong (Logic/QA)</text>
+          <text x="730" y="122" text-anchor="middle" fill="#7C6643" font-size="10.2" font-weight="bold">120 Hours • 14,400,000 VND</text>
+          <text x="620" y="144" fill="#30352F" font-size="10">• 12-Room Seed &amp; localStorage</text>
+          <text x="620" y="162" fill="#30352F" font-size="10">• Half-Open Overlap Guard</text>
+          <text x="620" y="180" fill="#30352F" font-size="10">• 10% VAT + 5% Service Billing</text>
+          <text x="620" y="198" fill="#30352F" font-size="10">• 8 QA Scenarios &amp; GitHub Pages</text>
+        </svg>
+        <div class="figure-cap">Figure 3. 3-Member PMO Responsibility &amp; 360-Hour Allocation Diagram</div>
+      </div>
+      <table>
+        <thead><tr><th>Work Area</th><th>TV1 — Kim Anh (PM/BA)</th><th>TV2 — Kim Ngan (UI/FE)</th><th>TV3 — Quynh Huong (Logic/QA)</th></tr></thead>
+        <tbody>
+          <tr><td>1.0 Initiation, PMP, Schedule &amp; Trello</td><td><strong>R / A</strong></td><td>C</td><td>C</td></tr>
+          <tr><td>2.0 3-Function SRS, 4-Tier Model &amp; Luxury UI</td><td><strong>R / A</strong></td><td><strong>R</strong></td><td><strong>R</strong></td></tr>
+          <tr><td>3.0 Zero-SQL Static Prototype Construction</td><td>A</td><td><strong>R</strong> (UI)</td><td><strong>R</strong> (Logic/Storage)</td></tr>
+          <tr><td>4.0 QA Testing (TC01–TC08) &amp; GitHub Pages</td><td>A / C</td><td>R (UI)</td><td><strong>R</strong> (QA)</td></tr>
+          <tr><td>5.0 Final Report, Live Sheet, Slides &amp; .ZIP</td><td><strong>R / A</strong></td><td>R</td><td>R</td></tr>
+        </tbody>
+      </table>
+
+      <p><em>Note:</em> The 60M VND baseline models enterprise market development cost across 360 labor hours in 3 months — not monthly hosting expenses (GitHub Pages static hosting is free).</p>
+      <table>
+        <thead><tr><th>Cost Category</th><th>Basis &amp; Calculation</th><th>Amount (VND)</th><th>Share</th></tr></thead>
+        <tbody>
+          <tr><td>1. Labor — Kim Anh (PM &amp; BA)</td><td>120 hrs (14+26+24+26+30) × 150,000 VND/hr</td><td>18,000,000</td><td>34.6%</td></tr>
+          <tr><td>2. Labor — Kim Ngan (UI/UX &amp; Frontend)</td><td>120 hrs (5+10+80+15+10) × 120,000 VND/hr</td><td>14,400,000</td><td>27.7%</td></tr>
+          <tr><td>3. Labor — Quynh Huong (Logic &amp; QA)</td><td>120 hrs (5+10+80+20+5) × 120,000 VND/hr</td><td>14,400,000</td><td>27.7%</td></tr>
+          <tr><td><strong>Total Direct Labor</strong></td><td><strong>360 total hours (120h × 3 members)</strong></td><td><strong>46,800,000</strong></td><td><strong>90.0%</strong></td></tr>
+          <tr><td>4. Tools, Collaboration &amp; Internet</td><td>3-month workstation &amp; collaboration overhead</td><td>4,200,000</td><td>8.1%</td></tr>
+          <tr><td>5. Documentation, Demo Data &amp; Defense</td><td>Printing &amp; presentation logistics</td><td>1,000,000</td><td>1.9%</td></tr>
+          <tr><td><strong>Estimated Total (Planned Value)</strong></td><td>Execution estimate</td><td><strong>52,000,000</strong></td><td><strong>100.0%</strong></td></tr>
+          <tr><td>Contingency Reserve</td><td>+15.38% buffer for rework &amp; QA adjustments</td><td>8,000,000</td><td>+15.38%</td></tr>
+          <tr><td><strong>APPROVED COST BASELINE (±5%)</strong></td><td>Total authorized project budget</td><td><strong>60,000,000</strong></td><td>—</td></tr>
+        </tbody>
+      </table>
+
+      <div class="figure">
+        <svg viewBox="0 0 880 265" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cost Baseline S-Curve">
+          <rect width="880" height="265" fill="#FAF9F5" />
+          <line x1="90" y1="210" x2="820" y2="210" stroke="#30352F" stroke-width="1.5" />
+          <line x1="90" y1="25" x2="90" y2="210" stroke="#30352F" stroke-width="1.5" />
+          <line x1="90" y1="42" x2="820" y2="42" stroke="#B49A70" stroke-dasharray="5 4" stroke-width="1.5" />
+          <text x="98" y="37" font-size="10.5" fill="#7C6643" font-weight="bold">Approved Cost Baseline: 60.0M VND (incl. 8.0M Contingency)</text>
+          <line x1="90" y1="65" x2="820" y2="65" stroke="#536F58" stroke-dasharray="3 3" stroke-width="1" />
+          <text x="98" y="60" font-size="10" fill="#536F58">Estimated Total (PV): 52.0M VND</text>
+          <text x="80" y="213" text-anchor="end" font-size="10" fill="#5A6158">0M</text>
+          <text x="80" y="138" text-anchor="end" font-size="10" fill="#5A6158">26M</text>
+          <text x="80" y="68" text-anchor="end" font-size="10" fill="#5A6158">52M</text>
+          <text x="80" y="45" text-anchor="end" font-size="10" fill="#7C6643">60M</text>
+          <polyline fill="none" stroke="#536F58" stroke-width="3.5" points="90,210 210,200 350,174 540,107 680,83 800,65" />
+          <circle cx="210" cy="200" r="5" fill="#30352F" /><text x="210" y="190" text-anchor="middle" font-size="10" font-weight="bold">3.5M</text>
+          <circle cx="350" cy="174" r="5" fill="#30352F" /><text x="350" y="164" text-anchor="middle" font-size="10" font-weight="bold">13.0M</text>
+          <circle cx="540" cy="107" r="5" fill="#30352F" /><text x="540" y="96" text-anchor="middle" font-size="10" font-weight="bold">37.0M</text>
+          <circle cx="680" cy="83" r="5" fill="#30352F" /><text x="680" y="73" text-anchor="middle" font-size="10" font-weight="bold">45.5M</text>
+          <circle cx="800" cy="65" r="5" fill="#536F58" /><text x="800" y="55" text-anchor="middle" font-size="10" font-weight="bold" fill="#536F58">52.0M</text>
+          <g font-size="10" fill="#30352F" text-anchor="middle">
+            <text x="210" y="232">Phase 1 (W1)</text><text x="350" y="232">Phase 2 (W2–3)</text><text x="540" y="232">Phase 3 (W4–8)</text><text x="680" y="232">Phase 4 (W9–10)</text><text x="800" y="232">Phase 5 (W11–12)</text>
+          </g>
+        </svg>
+        <div class="figure-cap">Figure 4. Cumulative Cost S-Curve (3.5M → 13.0M → 37.0M → 45.5M → 52.0M)</div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5 -->
+    <section class="sec-break">
+      <h2 class="sec-title">CHAPTER 5. RISK MANAGEMENT &amp; CHANGE CONTROL (CCB)</h2>
+      <div class="figure">
+        <svg viewBox="0 0 880 275" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3x3 Risk Matrix">
+          <rect width="880" height="275" fill="#FAF9F5" />
+          <text x="36" y="46" font-size="10.5" font-weight="bold" fill="#30352F">Probability</text>
+          <text x="72" y="90" font-size="10" fill="#5A6158">High (3)</text>
+          <text x="58" y="150" font-size="10" fill="#5A6158">Medium (2)</text>
+          <text x="68" y="210" font-size="10" fill="#5A6158">Low (1)</text>
+          <rect x="140" y="55" width="220" height="58" fill="#FBE8D3" stroke="#DDD8CA" />
+          <rect x="360" y="55" width="220" height="58" fill="#F6C8BE" stroke="#DDD8CA" />
+          <rect x="580" y="55" width="240" height="58" fill="#EAA495" stroke="#DDD8CA" />
+          <rect x="140" y="113" width="220" height="58" fill="#E9F2EB" stroke="#DDD8CA" />
+          <rect x="360" y="113" width="220" height="58" fill="#FBE8D3" stroke="#DDD8CA" />
+          <rect x="580" y="113" width="240" height="58" fill="#F6C8BE" stroke="#DDD8CA" />
+          <rect x="140" y="171" width="220" height="58" fill="#E9F2EB" stroke="#DDD8CA" />
+          <rect x="360" y="171" width="220" height="58" fill="#E9F2EB" stroke="#DDD8CA" />
+          <rect x="580" y="171" width="240" height="58" fill="#FBE8D3" stroke="#DDD8CA" />
+          <g font-size="10" font-weight="bold" fill="#30352F" text-anchor="middle">
+            <text x="250" y="246">Low Impact (1)</text><text x="470" y="246">Medium Impact (2)</text><text x="700" y="246">High Impact (3)</text>
+          </g>
+          <rect x="605" y="128" width="190" height="28" rx="14" fill="#B84A39" /><text x="700" y="146" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">R1 (Overlap), R3 (Demo Reset)</text>
+          <rect x="380" y="70" width="180" height="28" rx="14" fill="#B84A39" /><text x="470" y="88" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">R6 (PMO Doc Drift)</text>
+          <rect x="600" y="186" width="200" height="28" rx="14" fill="#B49A70" /><text x="700" y="204" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">R2 (Billing), R5 (.ZIP Portability)</text>
+          <rect x="372" y="128" width="196" height="28" rx="14" fill="#536F58" /><text x="470" y="146" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">R4 (UI), R7 (Photo Notice), R8</text>
+        </svg>
+        <div class="figure-cap">Figure 5. 3×3 Qualitative Risk Heatmap (R1–R8)</div>
+      </div>
+
+      <table>
+        <thead><tr><th>ID</th><th>Risk Description</th><th>P×I</th><th>Mitigation &amp; Contingency Action</th></tr></thead>
+        <tbody>
+          <tr><td><strong>R1</strong></td><td>Overlapping room reservation dates causing double-booking.</td><td>6 (High)</td><td>Enforce half-open <code>[checkIn, checkOut)</code> guard &amp; pre-commit recheck.</td></tr>
+          <tr><td><strong>R2</strong></td><td>VAT/fee calculation error or counting cancelled orders in revenue.</td><td>3 (Med)</td><td>Centralized <code>computePricing()</code> + filter <code>paid &amp;&amp; status !== 'CANCELLED'</code>.</td></tr>
+          <tr><td><strong>R3</strong></td><td>Messy demo state during live presentation or cleared browser cache.</td><td>6 (High)</td><td>Persist in <code>localStorage</code> with one-click <strong>Reset Demo Data</strong> button.</td></tr>
+          <tr><td><strong>R5</strong></td><td>Grading machine lacks SQL setup when opening `.ZIP`.</td><td>3 (Med)</td><td>Deliver zero-SQL static prototype runnable via browser or <strong>GitHub Pages</strong>.</td></tr>
+          <tr><td><strong>R6</strong></td><td>Mismatch across report, schedule, Google Sheet &amp; slides after scope edits.</td><td>6 (High)</td><td>Synchronize all docs &amp; manage stakeholder changes via formal CCB protocol.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CHAPTER 6 -->
+    <section class="sec-break">
+      <h2 class="sec-title">CHAPTER 6. COMMUNICATION, TRELLO &amp; GOOGLE SHEET TRACKING</h2>
+      <p>The team runs 3× weekly 15-minute stand-ups (led by Kim Anh), 5 Milestone Gate Reviews (M1–M5), an 18-card Kanban board (<code>docs/trello_simulator.html</code>), and a synchronized live 2-tab Google Sheet tracking 360 hours across Kim Anh, Kim Ngan, and Quynh Huong.</p>
+      <div class="callout">
+        <strong>Stakeholder Rejection &amp; CCB Protocol:</strong> If a sponsor objects at <code>M1–M2</code>, de-scope to a lean MVP keeping the 3 core functions (saving 25–30%). Mid-project additions go through a formal Change Request (CR), while late disputes at <code>M5</code> are settled against signed Acceptance Criteria and milestone deliverables.
+      </div>
+    </section>
+
+    <!-- CHAPTER 7 -->
+    <section class="sec-break">
+      <h2 class="sec-title">CHAPTER 7. STATIC WEB PROTOTYPE &amp; QA RESULTS (TC01–TC08)</h2>
+      <div class="figure">
+        <svg viewBox="0 0 880 210" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Static Web Prototype Architecture">
+          <rect width="880" height="210" fill="#FAF9F5" />
+          <rect x="20" y="34" width="245" height="135" rx="6" fill="#fff" stroke="#536F58" stroke-width="2" />
+          <text x="142" y="58" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#536F58">1. Real-Time Search UI</text>
+          <text x="142" y="80" text-anchor="middle" font-size="10" fill="#30352F">4 Tiers: Standard → Suite</text>
+          <text x="142" y="98" text-anchor="middle" font-size="10" fill="#30352F">12 Rooms (P101–P403)</text>
+          <text x="142" y="116" text-anchor="middle" font-size="10" fill="#30352F">Instant Date &amp; Guest Filtering</text>
+          <text x="142" y="134" text-anchor="middle" font-size="10" fill="#30352F">Illustrative Photo Notice</text>
+
+          <line x1="265" y1="101" x2="305" y2="101" stroke="#B49A70" stroke-width="2.5" /><polygon points="305,96 315,101 305,106" fill="#B49A70" />
+
+          <rect x="315" y="24" width="265" height="155" rx="6" fill="#fff" stroke="#30352F" stroke-width="2" />
+          <text x="447" y="48" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#30352F">2. Booking &amp; Overlap Guard</text>
+          <rect x="330" y="64" width="235" height="96" rx="4" fill="#EDF4EF" stroke="#536F58" />
+          <text x="447" y="84" text-anchor="middle" font-size="10" font-weight="bold" fill="#536F58">Half-Open [Check-in, Check-out)</text>
+          <text x="447" y="102" text-anchor="middle" font-size="9.5" fill="#30352F">Zero Double-Booking</text>
+          <text x="447" y="120" text-anchor="middle" font-size="9.5" fill="#30352F">Subtotal + 10% VAT + 5% Fee</text>
+          <text x="447" y="138" text-anchor="middle" font-size="9.5" fill="#30352F">Printable Invoice (&lt; 2 Min)</text>
+
+          <line x1="580" y1="101" x2="620" y2="101" stroke="#B49A70" stroke-width="2.5" /><polygon points="620,96 630,101 620,106" fill="#B49A70" />
+
+          <rect x="630" y="34" width="230" height="135" rx="6" fill="#fff" stroke="#B49A70" stroke-width="2" />
+          <text x="745" y="58" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#7C6643">3. Front-Desk &amp; Storage</text>
+          <text x="745" y="80" text-anchor="middle" font-size="10" fill="#30352F">Check-in / Check-out / Cancel</text>
+          <text x="745" y="98" text-anchor="middle" font-size="10" fill="#30352F">Verified Paid Revenue KPI</text>
+          <text x="745" y="116" text-anchor="middle" font-size="10" fill="#30352F">localStorage + Demo Reset</text>
+          <text x="745" y="134" text-anchor="middle" font-size="10" fill="#30352F">Zero-SQL GitHub Pages/.ZIP</text>
+        </svg>
+        <div class="figure-cap">Figure 6. Static Web Prototype Architecture (4 Categories, 3 Core Functions)</div>
+      </div>
+
+      <table>
+        <thead><tr><th>#</th><th>Core Function Verified</th><th>Observed Result (8/8 Passed)</th></tr></thead>
+        <tbody>
+          <tr><td style="text-align:center;">1–3</td><td>Invalid date rejection, double-booking overlap guard, same-day turnaround</td><td>100% overlap blocked; valid same-day turnaround allowed</td></tr>
+          <tr><td style="text-align:center;">4–5</td><td>&lt; 2-min booking, 10% VAT + 5% Fee invoice (2,760,000 VND), <code>F5</code> persistence</td><td>Printable <code>AUR-2026-103</code> invoice persisted in <code>localStorage</code></td></tr>
+          <tr><td style="text-align:center;">6–8</td><td>Front-desk Check-in/out/Paid KPI, Cancellation/Maint., Reset &amp; VI/EN</td><td>Accurate revenue KPI &amp; clean demo reset verified</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CHAPTER 8 -->
+    <section class="sec-break">
+      <h2 class="sec-title">CHAPTER 8. MANAGEMENT CHALLENGES &amp; REFERENCES</h2>
+      <ul>
+        <li><strong>Right-Sizing Scope for INS3044:</strong> Simplifying to a static zero-SQL prototype guarantees instant execution on any grading machine or GitHub Pages without database setup friction.</li>
+        <li><strong>Cross-Document Alignment:</strong> Synchronizing WBS, MS Project XML, Google Sheet, Trello, Report, and Slides prevented contradictory numbers across the submission package.</li>
+        <li><strong>Transparency &amp; Integrity:</strong> Clearly distinguishing simulated project labor estimates (60M VND), illustrative photos, and browser-based demo payments.</li>
+      </ul>
+      <h3>References</h3>
+      <ol>
+        <li>Project Management Institute (PMI). <em>PMBOK Guide</em>, 7th Edition, 2021.</li>
+        <li>INS3044 Course Guide — <em>INS30344 - Final Project Information</em> (Topic 11 &amp; Rubric).</li>
+        <li>MDN Web Docs — <em>Web Storage API (localStorage) &amp; Responsive Web Design</em>.</li>
+        <li>GitHub Docs — <em>Deploying Static Sites via GitHub Pages (/docs)</em>.</li>
+      </ol>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4. INS3044 Presentation Deck (15-Min) — Aurora Grand Hotel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lato:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ivory: #F6F5EF;
+      --sage: #DCE8DF;
+      --forest: #536F58;
+      --champagne: #B49A70;
+      --charcoal: #30352F;
+      --white: #FFFFFF;
+      --muted: #5A6158;
+      --border: #DDD8CA;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Lato', 'Segoe UI', system-ui, sans-serif;
+      background: #232722;
+      color: var(--charcoal);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+    }
+    .topbar {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--charcoal);
+      color: var(--ivory);
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(180,154,112,0.35);
+      margin-bottom: 14px;
+    }
+    .brand-mini { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.15rem; letter-spacing: 0.04em; color: var(--champagne); font-weight: 700; }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      background: var(--forest);
+      color: var(--white);
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-outline { background: transparent; border: 1px solid var(--champagne); color: var(--ivory); }
+    .counter { font-size: 0.88rem; color: var(--sage); min-width: 66px; text-align: center; font-weight: 700; }
+    .deck-stage { width: 100%; max-width: 1120px; }
+    .slide {
+      display: none;
+      background: var(--ivory);
+      border: 2px solid var(--champagne);
+      border-radius: 12px;
+      min-height: 610px;
+      padding: 38px 46px 52px;
+      position: relative;
+      box-shadow: 0 18px 44px rgba(0,0,0,0.38);
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--champagne);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    .slide-tag { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--forest); font-weight: 700; }
+    .slide-num { font-size: 0.84rem; color: var(--muted); font-weight: 700; }
+    h1.hero-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 3rem;
+      line-height: 1.12;
+      color: var(--charcoal);
+      margin: 10px 0;
+    }
+    h2.slide-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.15rem;
+      color: var(--charcoal);
+      line-height: 1.15;
+    }
+    h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.32rem; color: var(--forest); margin-bottom: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .card.sage { background: var(--sage); border-color: #BDD3C2; }
+    .card.dark { background: var(--charcoal); color: var(--ivory); border-color: var(--champagne); }
+    .card.dark h3 { color: var(--champagne); }
+    ul { margin-left: 20px; line-height: 1.55; font-size: 0.96rem; }
+    li { margin-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; background: var(--white); font-size: 0.88rem; border-radius: 8px; overflow: hidden; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #EAE4D6; color: var(--charcoal); font-weight: 700; }
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--sage);
+      color: var(--charcoal);
+      border: 1px solid var(--forest);
+    }
+    .pill.crit { background: #F7D8D2; color: #7C2217; border-color: #B84A39; }
+    .pill.gold { background: #F4ECE0; color: #6F5834; border-color: var(--champagne); }
+    .slide-footer {
+      position: absolute;
+      left: 46px;
+      right: 46px;
+      bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 6px;
+    }
+    .notes-box {
+      display: none;
+      width: 100%;
+      max-width: 1120px;
+      margin-top: 12px;
+      background: #1B1E1A;
+      color: #E7E5DC;
+      border: 1px solid var(--champagne);
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .notes-box.show { display: block; }
+    .kpi-num { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2.1rem; font-weight: 700; color: var(--forest); }
+    code { background: #EDE9DF; padding: 1px 5px; border-radius: 4px; font-size: 0.86em; color: #2D322C; }
+    @media (max-width: 820px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .slide { padding: 24px 20px 44px; min-height: auto; }
+      .slide-footer { position: static; margin-top: 18px; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .topbar, .notes-box { display: none !important; }
+      .slide {
+        display: flex !important;
+        box-shadow: none;
+        border-radius: 0;
+        min-height: 182mm;
+        page-break-after: always;
+        margin-bottom: 0;
+      }
+      @page { size: A4 landscape; margin: 8mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand-mini">AURORA GRAND HOTEL • INS3044 FINAL DEFENSE (15 MIN)</div>
+    <div class="controls">
+      <button class="btn btn-outline" onclick="toggleLang()" id="langBtn">Tiếng Việt</button>
+      <button class="btn btn-outline" onclick="toggleNotes()" id="notesBtn">Speaker Notes (N)</button>
+      <button class="btn" onclick="prevSlide()">← Prev</button>
+      <span class="counter" id="slideCounter">1 / 14</span>
+      <button class="btn" onclick="nextSlide()">Next →</button>
+      <button class="btn btn-outline" onclick="window.print()">Export PDF</button>
+    </div>
+  </div>
+
+  <div class="deck-stage" id="deck">
+    <!-- SLIDE 1: COVER -->
+    <section class="slide active" data-note-en="0:00-0:50 — Welcome committee. Introduce Topic #11 (Hotel Reservation & Booking System), brand Aurora Grand Hotel at So 1 Trinh Van Bo, and the 3-member PMO team." data-note-vi="0:00-0:50 — Chào hội đồng. Giới thiệu Đề tài 11 (Hệ thống Đặt phòng & Quản lý Khách sạn), thương hiệu Aurora Grand Hotel tại Số 1 Trịnh Văn Bô và 3 thành viên nhóm.">
+      <div>
+        <div class="slide-header">
+          <span class="slide-tag" data-en="INS3044 • IT Project Management Final Defense" data-vi="INS3044 • Bảo Vệ Đồ Án Quản Lý Dự Án CNTT">INS3044 • IT Project Management Final Defense</span>
+          <span class="slide-num">01 / 14</span>
+        </div>
+        <div style="text-align:center; padding: 34px 16px;">
+          <span class="pill gold" data-en="TOPIC #11 — IT PROJECT MANAGEMENT (PMO)" data-vi="ĐỀ TÀI SỐ 11 — QUẢN TRỊ DỰ ÁN CNTT (PMO)">TOPIC #11 — IT PROJECT MANAGEMENT (PMO)</span>
+          <h1 class="hero-title" data-en="Project Management of<br/>Aurora Grand Hotel Booking System" data-vi="Quản Lý Dự Án Hệ Thống Đặt Phòng<br/>Khách Sạn Aurora Grand Hotel">Project Management of<br/>Aurora Grand Hotel Booking System</h1>
+          <p style="font-size:1.08rem; color:var(--muted); margin-top:10px;" data-en="Medium-Sized Hotel (4 Room Categories • 12 Rooms P101–P403) • So 1 Trinh Van Bo, Hanoi • Zero-SQL Web Prototype" data-vi="Khách sạn Quy mô vừa (4 Hạng phòng • 12 Phòng P101–P403) • Số 1 Trịnh Văn Bô, Hà Nội • Prototype Chạy Trình Duyệt">
+            Medium-Sized Hotel (4 Room Categories • 12 Rooms P101–P403) • So 1 Trinh Van Bo, Hanoi • Zero-SQL Web Prototype
+          </p>
+          <div class="grid-3" style="margin-top:34px; text-align:left;">
+            <div class="card">
+              <strong style="color:var(--forest);">TV1 — Kim Anh (PM &amp; BA)</strong>
+              <p style="font-size:0.88rem; margin-top:4px;" data-en="PMP Governance, WBS, MS Project CPM, Risk, Budget &amp; QA Coordination (120h)" data-vi="Quản trị PMP, WBS, MS Project CPM, Rủi ro, Ngân sách &amp; Điều phối QA (120 giờ)">PMP Governance, WBS, MS Project CPM, Risk, Budget &amp; QA Coordination (120h)</p>
+            </div>
+            <div class="card">
+              <strong style="color:var(--forest);">TV2 — Kim Ngân (UI/UX &amp; Frontend)</strong>
+              <p style="font-size:0.88rem; margin-top:4px;" data-en="Luxury Boutique UI, Search, Invoice View &amp; Front-Desk Dashboard (120h)" data-vi="Giao diện Luxury Boutique, Tìm kiếm, Hóa đơn &amp; Bảng điều khiển Lễ tân (120 giờ)">Luxury Boutique UI, Search, Invoice View &amp; Front-Desk Dashboard (120h)</p>
+            </div>
+            <div class="card">
+              <strong style="color:var(--forest);">TV3 — Quỳnh Hương (Logic &amp; QA)</strong>
+              <p style="font-size:0.88rem; margin-top:4px;" data-en="Overlap Guard, VAT/Fee Billing, localStorage, GitHub Pages &amp; 8 QA Tests (120h)" data-vi="Chống Đặt trùng, Tính VAT/Phí, localStorage, GitHub Pages &amp; 8 Test QA (120 giờ)">Overlap Guard, VAT/Fee Billing, localStorage, GitHub Pages &amp; 8 QA Tests (120h)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Aurora Grand Hotel • INS3044</span><span>Time Target: 00:00 – 00:50</span></div>
+    </section>
+
+    <!-- SLIDE 2: BUSINESS PROBLEM -->
+    <section class="slide" data-note-en="0:50-1:45 — Explain the 3 pain points of manual phone &amp; Excel booking for a 4-category hotel and how our web prototype solves them." data-note-vi="0:50-1:45 — Trình bày 3 nỗi đau của quy trình điện thoại/Excel cho khách sạn 4 hạng phòng và giải pháp Prototype Web giải quyết.">
+      <div>
+        <div class="slide-header">
+          <span class="slide-tag" data-en="01 • Business Problem &amp; Motivation" data-vi="01 • Bài Toán Thực Tế &amp; Động Lực">01 • Business Problem &amp; Motivation</span>
+          <span class="slide-num">02 / 14</span>
+        </div>
+        <h2 class="slide-title" style="margin-bottom:18px;" data-en="Replacing Manual Phone &amp; Excel Hotel Workflows" data-vi="Thay Thế Quy Trình Điện Thoại &amp; Excel Thủ Công">Replacing Manual Phone &amp; Excel Hotel Workflows</h2>
+        <div class="grid-3">
+          <div class="card">
+            <span class="pill crit" data-en="Pain Point 1" data-vi="Vấn Đề 1">Pain Point 1</span>
+            <h3 style="margin-top:10px;" data-en="Double-Booking Prone" data-vi="Dễ Đặt Trùng Phòng">Double-Booking Prone</h3>
+            <p style="font-size:0.92rem;" data-en="Phone and Excel tracking cannot automatically check overlapping stay dates across 4 room categories." data-vi="Ghi chép qua điện thoại và Excel rời rạc dễ dẫn đến đặt trùng phòng giữa 4 hạng phòng.">Phone and Excel tracking cannot automatically check overlapping stay dates across 4 room categories.</p>
+          </div>
+          <div class="card">
+            <span class="pill gold" data-en="Pain Point 2" data-vi="Vấn Đề 2">Pain Point 2</span>
+            <h3 style="margin-top:10px;" data-en="Slow Manual Invoicing" data-vi="Xuất Hóa Đơn Thủ Công Chậm">Slow Manual Invoicing</h3>
+            <p style="font-size:0.92rem;" data-en="Calculating nights, VAT, and surcharges manually takes 10–15 minutes per request and risks billing errors." data-vi="Tính tiền phòng, VAT và phụ phí bằng tay mất 10–15 phút mỗi đơn và dễ nhầm lẫn.">Calculating nights, VAT, and surcharges manually takes 10–15 minutes per request and risks billing errors.</p>
+          </div>
+          <div class="card">
+            <span class="pill" data-en="Pain Point 3" data-vi="Vấn Đề 3">Pain Point 3</span>
+            <h3 style="margin-top:10px;" data-en="Fragmented Front-Desk View" data-vi="Thiếu Bảng Lễ Tân Tập Trung">Fragmented Front-Desk View</h3>
+            <p style="font-size:0.92rem;" data-en="Receptionists lack a live unified view for Check-ins, Check-outs, room maintenance, and verified revenue." data-vi="Lễ tân khó theo dõi tức thì Check-in, Check-out, phòng bảo trì và doanh thu thực tế.">Receptionists lack a live unified view for Check-ins, Check-outs, room maintenance, and verified revenue.</p>
+          </div>
+        </div>
+        <div class="card sage" style="margin-top:18px;">
+          <strong data-en="PMO Goal:" data-vi="Mục tiêu PMO:">PMO Goal:</strong>
+          <span data-en=" Deliver a complete INS3044 PMP governance package and a browser-ready web prototype (4 categories, 3 core functions) processing bookings in &lt; 2 minutes with zero double-bookings." data-vi=" Bàn giao bộ hồ sơ Quản lý Dự án INS3044 và Prototype Web (4 hạng phòng, 3 chức năng cốt lõi) xử lý đặt phòng &lt; 2 phút và xóa bỏ đặt trùng.">
+            Deliver a complete INS3044 PMP governance package and a browser-ready web prototype (4 categories, 3 core functions) processing bookings in &lt; 2 minutes with zero double-bookings.
+          </span>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Aurora Grand Hotel • INS3044</span><span>Time Target: 00:50 – 01:45</span></div>
+    </section>
+
+    <!-- SLIDE 3: SCOPE & SMART -->
+    <section class="slide" data-note-en="1:45-2:40 — Highlight SMART targets (4 room categories, 12 rooms P101-P403, <2 min booking, 360 hours, 12+2 weeks) and In/Out-of-Scope." data-note-vi="1:45-2:40 — Nhấn mạnh chỉ tiêu SMART (4 hạng phòng, 12 phòng P101-P403, đặt <2p, 360 giờ, 12+2 tuần) và ranh giới phạm vi.">
+      <div>
+        <div class="slide-header">
+          <span class="slide-tag" data-en="02 • Scope Management &amp; SMART Objectives" data-vi="02 • Phạm Vi Dự Án &amp; Mục Tiêu SMART">02 • Scope Management &amp; SMART Objectives</span>
+          <span class="slide-num">03 / 14</span>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3 data-en="SMART Quantitative Commitments" data-vi="Cam Kết Định Lượng SMART">SMART Quantitative Commitments</h3>
+            <ul>
+              <li><strong>S:</strong> Web Prototype (`docs/3_Prototype/`) covering 3 core functions across 4 room categories.</li>
+              <li><strong>M:</strong> <code>12</code> rooms (<code>P101–P403</code>), <code>&lt; 2 min</code> booking &amp; invoicing, <code>0</code> double-bookings, <code>8/8</code> QA tests.</li>
+              <li><strong>A:</strong> <code>360</code> labor hours (120h × 3 members), static HTML/CSS/JS running on GitHub Pages.</li>
+              <li><strong>R:</strong> Meets all 8 INS3044 Rubric criteria &amp; Illustrative Photo policy.</li>
+              <li><strong>T:</strong> <code>12</code> execution weeks (480h CPM) + <code>2</code> buffer weeks (W13–W14).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 data-en="In-Scope vs. Out-of-Scope" data-vi="Ranh Giới Phạm Vi (Scope Boundary)">In-Scope vs. Out-of-Scope</h3>
+            <p><strong style="color:var(--forest);" data-en="✓ In-Scope (3 Core Functions):" data-vi="✓ Trong phạm vi (3 Chức năng Cốt lõi):">✓ In-Scope (3 Core Functions):</strong></p>
+            <ul style="margin-bottom:10px;">
+              <li data-en="(1) Real-time room search &amp; [check-in, check-out) availability checks" data-vi="(1) Tìm kiếm &amp; kiểm tra phòng trống [check-in, check-out) thời gian thực">(1) Real-time room search &amp; [check-in, check-out) availability checks</li>
+              <li data-en="(2) Automated booking &amp; printable invoicing (&lt; 2 min, anti-double-booking)" data-vi="(2) Đặt phòng &amp; xuất hóa đơn tự động (&lt; 2 phút, chống đặt trùng)">(2) Automated booking &amp; printable invoicing (&lt; 2 min, anti-double-booking)</li>
+              <li data-en="(3) Front-desk dashboard (Check-in/out, Maintenance, Revenue KPIs, Reset Demo)" data-vi="(3) Bảng Lễ tân (Check-in/out, Bảo trì, Báo cáo doanh thu &amp; Reset Demo)">(3) Front-desk dashboard (Check-in/out, Maintenance, Revenue KPIs, Reset Demo)</li>
+            </ul>
+            <p><strong style="color:#9B3B2E;" data-en="✕ Out-of-Scope:" data-vi="✕ Ngoài phạm vi:">✕ Out-of-Scope:</strong></p>
+            <ul>
+              <li data-en="Real bank payment settlement, SQL server hosting, external OTA sync, native mobile app" data-vi="Thanh toán tiền thật ngân hàng, cài đặt máy chủ SQL, đồng bộ OTA ngoài, App Native">Real bank payment settlement, SQL server hosting, external OTA sync, native mobile app</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Aurora Grand Hotel • INS3044</span><span>Time Target: 01:45 – 02:40</span></div>
+    </section>
+
+    <!-- SLIDE 4: WBS -->
+    <section class="slide" data-note-en="2:40-3:35 — Walk through the 5 phases and 21 work packages (100% Rule) plus the 5 milestone exit gates." data-note-vi="2:40-3:35 — Giới thiệu 5 giai đoạn và 21 gói công việc chuẩn WBS 3 cấp cùng 5 cổng mốc nghiệm thu.">
+      <div>
+        <div class="slide-header">
+          <span class="slide-tag" data-en="03 • 3-Level Work Breakdown Structure (WBS)" data-vi="03 • Cấu Trúc Phân Rã Công Việc (WBS 3 Cấp)">03 • 3-Level Work Breakdown Structure (WBS)</span>
+          <span class="slide-num">04 / 14</span>
+        </div>
+        <h2 class="slide-title" style="margin-bottom:14px;" data-en="5 Phases • 21 Work Packages • 5 Milestones (M1–M5)" data-vi="5 Giai Đoạn • 21 Gói Công Việc • 5 Mốc Kiểm Soát (M1–M5)">5 Phases • 21 Work Packages • 5 Milestones (M1–M5)</h2>
+        <table>
+          <thead><tr><th>WBS</th><th data-en="Phase Name" data-vi="Giai Đoạn">Phase Name</th><th data-en="Window" data-vi="Thời gian">Window</th><th data-en="Key Level-3 Packages &amp; Exit Gate" data-vi="Các Gói Cấp 3 &amp; Điều Kiện Nghiệm Thu">Key Level-3 Packages &amp; Exit Gate</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1.0</strong></td><td data-en="Initiation &amp; Planning" data-vi="Khởi tạo &amp; Lập kế hoạch">Initiation &amp; Planning</td><td>W1</td><td>1.1 Charter, 1.2 RACI, 1.3 Scope/WBS, 1.4 MS Project &amp; Trello → <strong>M1</strong></td></tr>
+            <tr><td><strong>2.0</strong></td><td data-en="Analysis &amp; Design" data-vi="Phân tích &amp; Thiết kế">Analysis &amp; Design</td><td>W2–W3</td><td>2.1 SRS, 2.2 4-Tier Model, 2.3 Billing Rule, 2.4 Luxury UI, 2.5 Overlap Guard → <strong>M2</strong></td></tr>
+            <tr><td><strong>3.0</strong></td><td data-en="Prototype Construction" data-vi="Thi công Prototype Web">Prototype Construction</td><td>W4–W8</td><td>3.1 Storage/Seed, 3.2 Overlap Logic, 3.3 Guest Search, 3.4 Invoice, 3.5 Front-Desk → <strong>M3</strong></td></tr>
+            <tr><td><strong>4.0</strong></td><td data-en="QA &amp; Responsive Check" data-vi="Kiểm thử QA &amp; Sửa lỗi">QA &amp; Responsive Check</td><td>W9–W10</td><td>4.1 8 QA Tests (TC01–TC08), 4.2 Responsive Check, 4.3 GitHub Pages/ZIP Run, 4.4 Fixes → <strong>M4</strong></td></tr>
+            <tr><td><strong>5.0</strong></td><td data-en="Packaging &amp; Defense" data-vi="Đóng gói &amp; Bảo vệ">Packaging &amp; Defense</td><td>W11–W12 (+W14)</td><td>5.1 Bilingual PMP Reports &amp; 14-Slide Deck, 5.2 4-Item .ZIP Submission → <strong>M5</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer"><span>Aurora Grand Hotel • INS3044</span><span>Time Target: 02:40 – 03:35</span></div>
+    </section>
+
+    <!-- SLIDE 5: SCHEDULE & CRITICAL PATH -->
+    <section class="slide" data-note-en="3:35-4:35 — Show the MS Project schedule (26 rows), Critical Path tasks (Zero Slack), and 2-week safety buffer." data-note-vi="3:35-4:35 — Chỉ rõ lịch trình MS Project (26 dòng), chuỗi Đường găng không có độ trễ dự trữ và 2 tuần đệm an toàn.">
+      <div>
+        <div class="slide-header">
+          <span class="slide-tag" data-en="04 • Schedule, Critical Path &amp; Buffer" data-vi="04 • Lịch Trình, Đường Găng &amp; Tuần Đệm">04 • Schedule, Critical Path &amp; Buffer</span>
+          <span class="slide-num">05 / 14</span>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3 data-en="Critical Path (Zero Total Slack)" data-vi="Chuỗi Đường Găng (Slack = 0)">Critical Path (Zero Total Slack)</h3>
+            <p style="font-size:0.9rem; margin-bottom:10px;">
+              <code>1.1 → 1.2 → M1 → 2.1 → 2.3 → M2 → 3.1 → 3.2.1 → 3.2.2 → 3.2.3 (// 3.3.3) → M3 → 4.1 → 4.2 → M4 → 5.1 → 5.2 → M5</code>
+            </p>
+            <ul>
+              <li data-en="Managed in 2_Schedule_INS3044.xml (26 rows, 480h Critical Path, FS links)." data-vi="Quản lý chuẩn MSPDI trong 2_Schedule_INS3044.xml (26 dòng, Đường găng 480h, liên kết FS).">Managed in <code>2_Schedule_INS3044.xml</code> (26 rows, 480h Critical Path, FS links).</li>
+              <li data-en="Non-critical branches (2.2 Budget/RACI &amp; 3.3.1–3.3.2 Seed/Overlap logic) carry +8h float." data-vi="Nhánh song song (2.2 Ngân sách &amp; 3.3.1–3.3.2 Seed/Overlap) có dự trữ +8 giờ.">Non-critical branches (2.2 Budget/RACI &amp; 3.3.1–3.3.2 Seed/Overlap logic) carry +8h float.</li>
+            </ul>
+          </div>
+          <div class="card sage">
+            <h3 data-en="5 Control Milestones" data-vi="5 Mốc Kiểm Soát Chính">5 Control Milestones</h3>
+            <ul>
+              <li><strong>M1 (End W1):</strong> Scope, WBS &amp; Schedule Approved</li>
+              <li><strong>M2 (End W3):</strong> 4-Tier Spec &amp; Luxury UI Frozen</li>
+              <li><strong>M3 (End W8):</strong> 3 Core Prototype Functions Frozen</li>
+              <li><strong>M4 (End W10):</strong> 8/8 QA Tests Passed</li>
+              <li><strong>M5 (End W12):</strong> Static Web + .ZIP Ready (W13–W14 Buffer)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Aurora Grand Hotel • INS3044</span><span>Time Target: 03:35 – 04:35</span></div>
+    </section>
+
+    <!-- SLIDE 6: COST & RACI -->
+    <section class="slide" data-note-en="4:35-5:40 — Explain the 60M VND Cost Baseline: 46.8M Labor (360h) + 4.2M Tools + 1.0M Misc = 52M PV + 8M Reserve = 60M Baseline." data-note-vi="4:35-5:40 — Giải thích cơ cấu ngân sách 60 Triệu VNĐ: 46,8M Nhân công + 4,2M Hạ tầng + 1,0M Khác = 52M Dự toán + 8M Dự phòng = 60M Baseline.">
+      <div>
+        <div class="slide-header">
+          <span class="slide-tag" data-en="05 • RACI &amp; 60M VND Bottom-Up Cost Baseline" data-vi="05 • Nhân Sự RACI &amp; Ngân Sách 60 Triệu VNĐ">05 • RACI &amp; 60M VND Bottom-Up Cost Baseline</span>
+          <span class="slide-num">06 / 14</span>
+        </div>
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div class="card"><div class="kpi-num">360 hrs</div><div style="font-size:0.86rem;" data-en="120h per member (TV1/TV2/TV3)" data-vi="120 giờ/thành viên (TV1/TV2/TV3)">120h per member (TV1/TV2/TV3)</div></div>
+          <div class="card"><div class="kpi-num">52.0M</div><div style="font-size:0.86rem;" data-en="Estimated Total (PV): 46.8M Labor + 5.2M Infra/Misc" data-vi="Dự toán Thực thi: 46,8M Công + 5,2M Hạ tầng/Khác">Estimated Total (PV): 46.8M Labor + 5.2M Infra/Misc</div></div>
+          <div class="card dark"><div class="kpi-num" style="color:var(--champagne);">60.0M</div><div style="font-size:0.86rem;" data-en="Approved Cost Baseline (+8.0M / 15.38% Reserve)" data-vi="Cost Baseline Phê duyệt (+8,0M Dự phòng 15,38%)">Approved Cost Baseline (+8.0M / 15.38% Reserve)</div></div>
+        </div>
+        <table>
+          <thead><tr><th data-en="Cumulative S-Curve" data-vi="Đường cong S-Curve">Cumulative S-Curve</th><th>GĐ1 (W1)</th><th>GĐ2 (W2–3)</th><th>GĐ3 (W4–8)</th><th>GĐ4 (W9–10)</th><th>GĐ5 (W11–12)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Cumulative Spend (PV)</strong></td><td>3.5M VNĐ</td><td>13.0M VNĐ</td><td>37.0M VNĐ</td><td>45.5M VNĐ</td><td><strong>52.0M VNĐ</strong> (+8M Buffer = 60M)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer"><span>Aurora Grand Hotel • INS3044</span><span>Time Target: 04:35 – 05:40</span></div>
+    </section>
+
+    <!-- SLIDE 7: RISK REGISTER -->
+    <section class="slide" data-note-en="5:40-6:40 — Highlight top 4 risks: R1 concurrent double-booking, R3 payment spoofing, R6 doc-code drift, R2 IDOR." data-note-vi="5:40-6:40 — Nhấn mạnh 4 rủi ro lớn nhất: R1 đụng độ phòng, R3 giả mạo VNPay, R6 lệch tài liệu cũ, R2 lỗ hổng IDOR.">
+      <div>
+        <div class="slide-header">
+          <span class="slide-tag" data-en="06 • Risk Management &amp; Mitigation" data-vi="06 • Quản Lý Rủi Ro &amp; Ứng Phó (R1–R8)">06 • Risk Management &amp; Mitigation</span>
+          <span class="slide-num">07 / 14</span>
+        </div>
+        <table>
+          <thead><tr><th>ID</th><th data-en="Risk Event" data-vi="Sự kiện Rủi ro">Risk Event</th><th>P×I</th><th data-en="Mitigation &amp; Contingency Implemented" data-vi="Biện pháp Thực thi &amp; Ứng phó">Mitigation &amp; Contingency Implemented</th></tr></thead>
+          <tbody>
+            <tr><td><strong>R1</strong></td><td data-en="Double-booking overlap across dates" data-vi="Đặt trùng phòng do khoảng ngày giao nhau">Double-booking overlap across dates</td><td><span class="pill crit">6 (High)</span></td><td>Half-open <code>[checkIn, checkOut)</code> overlap guard + pre-commit recheck.</td></tr>
+            <tr><td><strong>R3</strong></td><td data-en="Browser storage wipe or messy demo data" data-vi="Xóa nhầm trình duyệt hoặc rối dữ liệu khi Demo">Browser storage wipe or messy demo data</td><td><span class="pill crit">6 (High)</span></td><td>Instant <strong>Reset Demo Data</strong> button restores 12 clean rooms &amp; sample orders.</td></tr>
+            <tr><td><strong>R6</strong></td><td data-en="Doc drift vs prototype or client rejection" data-vi="Lệch tài liệu cũ hoặc khách hàng không đồng ý">Doc drift vs prototype or client rejection</td><td><span class="pill crit">6 (High)</span></td><td>100% PMO doc sync + formal <strong>Change Control Board (CCB)</strong> &amp; MVP phasing.</td></tr>
+            <tr><td><strong>R2/R7</strong></td><td data-en="Invoice calc error &amp; illustrative photo confusion" data-vi="Sai công thức hóa đơn &amp; hiểu nhầm ảnh minh họa">Invoice calc error &amp; illustrative photo confusion</td><td><span class="pill gold">4 (Med)</span></td><td>Auto 10% VAT + 5% Fee logic, HTML XSS escape &amp; mandatory photo notice.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer"><span>Aurora Grand Hotel • INS3044</span><span>Time Target: 05:40 – 06:40</span></div>
+    </section>
+
+    <!-- SLIDE 8: COMMUNICATION & TRELLO -->
+    <section class="slide" data-note-en="6:40-7:30 — Show governance discipline: 3 standups/week, 5 exit-gate reviews, and the 18-card Trello simulator." data-note-vi="6:40-7:30 — Trình bày kỷ luật truyền thông: họp stand-up 3 buổi/tuần, kiểm soát 5 mốc và bảng Trello 18 thẻ.">
+      <div>
+        <div class="slide-header">
+          <span class="slide-tag" data-en="07 • Communication &amp; Trello Tracking" data-vi="07 • Truyền Thông &amp; Bằng Chứng Trello">07 • Communication &amp; Trello Tracking</span>
+          <span class="slide-num">08 / 14</span>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3 data-en="Communication Cadence" data-vi="Nhịp Độ Giao Tiếp Dự Án">Communication Cadence</h3>
+            <ul>
+              <li data-en="3× Weekly 15-min Stand-ups (Mon/Wed/Fri) led by TV1." data-vi="Họp Stand-up 15 phút (Thứ 2/4/6) điều phối bởi TV1.">3× Weekly 15-min Stand-ups (Mon/Wed/Fri) led by TV1.</li>
+              <li data-en="5 Milestone Gate Reviews (M1–M5) requiring runnable artifacts." data-vi="Kiểm tra 5 cổng mốc M1–M5 dựa trên sản phẩm chạy thực.">5 Milestone Gate Reviews (M1–M5) requiring runnable artifacts.</li>
+              <li data-en="Git version control with zero committed .env secrets." data-vi="Quản lý mã nguồn Git tách biệt .env.example và biến bảo mật.">Git version control with zero committed <code>.env</code> secrets.</li>
+            </ul>
+          </div>
+          <div class="card sage">
+            <h3 data-en="18-Card Trello Kanban Evidence" data-vi="Bảng Kanban Trello 18 Thẻ">18-Card Trello Kanban Evidence</h3>
+            <p style="font-size:0.92rem; margin-bottom:8px;" data-en="Captured in docs/trello_simulator.html with Midterm (M2–M3) and Final Completion (M5) snapshots:" data-vi="Tài liệu hóa trực quan tại docs/trello_simulator.html với 2 trạng thái Giữa kỳ và Cuối kỳ:">
+              Captured in <code>docs/trello_simulator.html</code> with Midterm (M2–M3) and Final Completion (M5) snapshots:
+            </p>
+            <ul>
+              <li><code>Backlog → Doing → Review → Done</code></li>
+              <li data-en="Cards 1–18 cover Charter, WBS, MS Project, 60M Budget, 3 Core Functions, 8 QA Tests &amp; Defense." data-vi="Đầy đủ 18 thẻ từ Charter, WBS, MS Project, Ngân sách 60M, 3 chức năng cốt lõi, 8 Test QA đến Slide 15p.">Cards 1–18 cover Charter, WBS, MS Project, 60M Budget, 3 Core Functions, 8 QA Tests &amp; Defense.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Aurora Grand Hotel • INS3044</span><span>Time Target: 06:40 – 07:30</span></div>
+    </section>
+
+    <!-- SLIDE 9: PROTOTYPE ARCHITECTURE (NO SQL) -->
+    <section class="slide" data-note-en="7:30-8:40 — Explain our lightweight static prototype architecture: 4 categories, 3 core functions, zero SQL setup so it runs on GitHub Pages or double-click." data-note-vi="7:30-8:40 — Trình bày kiến trúc Prototype Tĩnh gọn nhẹ: 4 hạng phòng, 3 chức năng cốt lõi, không cần SQL để chạy GitHub Pages hay mở trực tiếp.">
+      <div>
+        <div class="slide-header">
+          <span class="slide-tag" data-en="08 • Web Prototype Architecture (Zero SQL / GitHub Pages Ready)" data-vi="08 • Kiến Trúc Prototype Web Tĩnh (Không SQL / Chạy GitHub Pages)">08 • Web Prototype Architecture (Zero SQL / GitHub Pages Ready)</span>
+          <span class="slide-num">09 / 14</span>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. Search &amp; Room UI</h3>
+            <ul>
+              <li>HTML5 + CSS3 + Vanilla JS (VI/EN)</li>
+              <li><code>#F6F5EF</code> Ivory / <code>#536F58</code> Forest / <code>#B49A70</code> Champagne</li>
+              <li>4 Categories: Standard, Superior, Deluxe, Suite</li>
+              <li>12 Rooms (<code>P101–P403</code>) + Photo Notice</li>
+            </ul>
+          </div>
+          <div class="card dark">
+            <h3>2. Booking &amp; Billing Logic</h3>
+            <ul>
+              <li>Half-open <code>[checkIn, checkOut)</code> Guard</li>
+              <li>Zero Double-Booking Pre-Commit Check</li>
+              <li>Auto Billing: Subtotal + 10% VAT + 5% Fee</li>
+              <li>Printable Invoice <code>AUR-2026-xxx</code> (&lt; 2 min)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>3. Front-Desk &amp; Storage</h3>
+            <ul>
+              <li>Browser Persistence (<code>localStorage</code>)</li>
+              <li>Check-in / Check-out / Cancel / Paid Controls</li>
+              <li>Live Verified Paid Revenue KPI</li>
+              <li>Instant <strong>Reset Demo Data</strong> + GitHub Pages</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Aurora Grand Hotel • INS3044</span><span>Time Target: 07:30 – 08:40</span></div>
+    </section>
+
+    <!-- SLIDE 10: LIVE DEMO WALKTHROUGH -->
+    <section class="slide" data-note-en="8:40-11:30 — LIVE PROTOTYPE DEMO (~2m50s): Open docs/3_Prototype/index.html (or GitHub Pages link)! Demo search, double-booking guard, <2-min invoice, and front-desk dashboard." data-note-vi="8:40-11:30 — DEMO TRỰC TIẾP (~2p50s): Mở docs/3_Prototype/index.html (hoặc link GitHub Pages)! Demo tìm phòng 4 hạng, chống đặt trùng, xuất hóa đơn <2p &amp; Bảng Lễ tân.">
+      <div>
+        <div class="slide-header">
+          <span class="slide-tag" data-en="09 • Live Web Prototype Walkthrough (&lt; 2 Min Flow)" data-vi="09 • Kịch Bản Demo Prototype Trực Tiếp (~3 Phút)">09 • Live Web Prototype Walkthrough (&lt; 2 Min Flow)</span>
+          <span class="slide-num">10 / 14</span>
+        </div>
+        <h2 class="slide-title" style="margin-bottom:14px;" data-en="4-Step Live Verification Flow During Presentation" data-vi="4 Bước Demo 3 Chức Năng Cốt Lõi Trên Trình Duyệt">4-Step Live Verification Flow During Presentation</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Step A — Search &amp; 4 Categories</h3>
+            <p style="font-size:0.9rem;" data-en="Open docs/3_Prototype/index.html (or GitHub Pages), pick dates &amp; guests, observe P101 (Booked) &amp; P203 (Maintenance) blocked automatically." data-vi="Mở docs/3_Prototype/index.html, chọn ngày &amp; số khách, quan sát P101 (Đã đặt) &amp; P203 (Bảo trì) tự động bị khóa.">Open docs/3_Prototype/index.html (or GitHub Pages), pick dates &amp; guests, observe P101 (Booked) &amp; P203 (Maintenance) blocked automatically.</p>
+          </div>
+          <div class="card">
+            <h3>Step B — Automated Booking &amp; Invoice</h3>
+            <p style="font-size:0.9rem;" data-en="Book an available room (e.g., P102) → review Subtotal + 10% VAT + 5% Fee → generate printable invoice AUR-2026-103 in under 2 minutes." data-vi="Đặt phòng trống P102 → kiểm tra bảng kê Giá + VAT 10% + Phí DV 5% → xuất hóa đơn AUR-2026-103 trong dưới 2 phút.">Book an available room (e.g., P102) → review Subtotal + 10% VAT + 5% Fee → generate printable invoice AUR-2026-103 in under 2 minutes.</p>
+          </div>
+          <div class="card">
+            <h3>Step C — Front-Desk Check-in &amp; Revenue</h3>
+            <p style="font-size:0.9rem;" data-en="Open Front-Desk Dashboard → mark payment, Check-in/Check-out guest → confirm live Revenue KPI updates accurately." data-vi="Vào Bảng Lễ tân → Thu tiền, Check-in/Check-out đơn → xác nhận KPI Doanh thu &amp; Sơ đồ 12 phòng cập nhật tức thì.">Open Front-Desk Dashboard → mark payment, Check-in/Check-out guest → confirm live Revenue KPI updates accurately.</p>
+          </div>
+          <div class="card sage">
+            <h3>Step D — Anti-Double-Booking Proof</h3>
+            <p style="font-size:0.9rem;" data-en="Return to Search for the same dates: newly booked P102 immediately switches to Reserved, then click Reset Demo Data cleanly." data-vi="Quay lại Tìm phòng đúng ngày đó: phòng P102 vừa đặt lập tức chuyển sang Đã có khách, sau đó bấm Reset Demo Data sạch sẽ.">Return to Search for the same dates: newly booked P102 immediately switches to Reserved, then click Reset Demo Data cleanly.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Aurora Grand Hotel • INS3044</span><span>Time Target: 08:40 – 11:30</span></div>
+    </section>
+
+    <!-- SLIDE 11: QA & TESTING AUDIT -->
+    <section class="slide" data-note-en="11:30-12:30 — Report prototype QA results cleanly: 8 functional scenarios passed (verified on core app), responsive layout, and zero-SQL deployment." data-note-vi="11:30-12:30 — Báo cáo kết quả kiểm thử Prototype: 8 kịch bản chức năng đạt chuẩn, giao diện Responsive và chạy tĩnh GitHub Pages.">
+      <div>
+        <div class="slide-header">
+          <span class="slide-tag" data-en="10 • Prototype QA &amp; Functional Verification" data-vi="10 • Kiểm Thử Chức Năng Prototype (8 Kịch Bản)">10 • Prototype QA &amp; Functional Verification</span>
+          <span class="slide-num">11 / 14</span>
+        </div>
+        <table>
+          <thead><tr><th data-en="QA Scope" data-vi="Hạng Mục Kiểm Thử">QA Scope</th><th data-en="Result" data-vi="Kết Quả">Result</th><th data-en="Verified Scenarios" data-vi="Kịch Bản Kiểm Chứng">Verified Scenarios</th></tr></thead>
+          <tbody>
+            <tr><td>1–3. Date &amp; Overlap Guard</td><td><span class="pill">PASS (3/3)</span></td><td>Invalid date rejection, overlap block across <code>[checkIn, checkOut)</code>, same-day turnaround allowed.</td></tr>
+            <tr><td>4–5. Billing &amp; Persistence</td><td><span class="pill">PASS (2/2)</span></td><td>10% VAT + 5% Fee auto-invoice <code>&lt; 2 min</code>, printable receipt, state persists across <code>F5</code> reload.</td></tr>
+            <tr><td>6–8. Front-Desk &amp; Reset</td><td><span class="pill">PASS (3/3)</span></td><td>Check-in/Check-out/Cancel, verified paid revenue KPI, maintenance toggle, <strong>Reset Demo Data</strong>.</td></tr>
+            <tr><td>Static Portability &amp; UI</td><td><span class="pill">READY</span></td><td>Runs directly from <code>.ZIP</code> or GitHub Pages with zero SQL setup; VI/EN toggle verified.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer"><span>Aurora Grand Hotel • INS3044</span><span>Time Target: 11:30 – 12:30</span></div>
+    </section>
+
+    <!-- SLIDE 12: CHALLENGES & LESSONS -->
+    <section class="slide" data-note-en="12:30-13:20 — Reflect on management lessons: choosing zero-SQL static deployment for INS3044 reliability, CCB change control, and 100% doc sync." data-note-vi="12:30-13:20 — Chia sẻ bài học quản trị dự án: chọn Prototype tĩnh không SQL tối ưu cho INS3044, kiểm soát CCB và đồng bộ 100% tài liệu.">
+      <div>
+        <div class="slide-header">
+          <span class="slide-tag" data-en="11 • Management Challenges &amp; Lessons Learned" data-vi="11 • Thách Thức Quản Lý &amp; Bài Học Kinh Nghiệm">11 • Management Challenges &amp; Lessons Learned</span>
+          <span class="slide-num">12 / 14</span>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3 data-en="1. Right-Sizing Technical Scope" data-vi="1. Chọn Phạm Vi Kỹ Thuật Đúng Trọng Tâm">1. Right-Sizing Technical Scope</h3>
+            <p style="font-size:0.9rem;" data-en="Moving from heavy SQL server setups back to a clean zero-SQL static prototype ensured anyone can open our .ZIP or GitHub Pages link instantly." data-vi="Chuyển sang Prototype Web Tĩnh không cần cài SQL giúp thầy mở file .ZIP hoặc link GitHub Pages chạy được ngay 100%.">Moving from heavy SQL server setups back to a clean zero-SQL static prototype ensured anyone can open our .ZIP or GitHub Pages link instantly.</p>
+          </div>
+          <div class="card">
+            <h3 data-en="2. Synchronizing All PMO Docs" data-vi="2. Đồng Bộ Tài Liệu &amp; Google Sheet">2. Synchronizing All PMO Docs</h3>
+            <p style="font-size:0.9rem;" data-en="Every change in prototype scope required updating WBS, MS Project XML, VNU-IS Report, live Google Sheet, and Slides together." data-vi="Mỗi lần điều chỉnh phạm vi đều phải đồng bộ ngay WBS, lịch XML, Báo cáo, Google Sheet thật và Slide.">Every change in prototype scope required updating WBS, MS Project XML, VNU-IS Report, live Google Sheet, and Slides together.</p>
+          </div>
+          <div class="card">
+            <h3 data-en="3. Change Control &amp; Transparency" data-vi="3. Kiểm Soát Thay Đổi &amp; Minh Bạch">3. Change Control &amp; Transparency</h3>
+            <p style="font-size:0.9rem;" data-en="Clearly labeling simulated payments, illustrative room photos, and the 60M simulated project budget maintains full academic integrity." data-vi="Gắn rõ thông báo thanh toán giả lập, ảnh minh họa phòng và quy trình CCB giữ trọn liêm chính học thuật.">Clearly labeling simulated payments, illustrative room photos, and the 60M simulated project budget maintains full academic integrity.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Aurora Grand Hotel • INS3044</span><span>Time Target: 12:30 – 13:20</span></div>
+    </section>
+
+    <!-- SLIDE 13: TEAM CONTRIBUTIONS -->
+    <section class="slide" data-note-en="13:20-14:15 — Summarize balanced 120h workload across Kim Anh (TV1), Kim Ngan (TV2), and Quynh Huong (TV3)." data-note-vi="13:20-14:15 — Tổng kết phân công cân bằng 120 giờ/người của Kim Anh (TV1), Kim Ngân (TV2) và Quỳnh Hương (TV3).">
+      <div>
+        <div class="slide-header">
+          <span class="slide-tag" data-en="12 • Team Workload &amp; Contributions (360 Hours)" data-vi="12 • Đóng Góp Thành Viên &amp; Phân Bổ 360 Giờ">12 • Team Workload &amp; Contributions (360 Hours)</span>
+          <span class="slide-num">13 / 14</span>
+        </div>
+        <table>
+          <thead><tr><th>Member</th><th>Role</th><th>Hours</th><th>Cost (VNĐ)</th><th data-en="Delivered Outputs" data-vi="Sản Phẩm Bàn Giao Chính">Delivered Outputs</th></tr></thead>
+          <tbody>
+            <tr><td><strong>TV1 (Kim Anh)</strong></td><td>PM &amp; BA</td><td>120h</td><td>18,000,000</td><td data-en="Charter, WBS, MS Project XML/PDF, Risk/RACI, 60M Budget, Trello, VNU-IS Report" data-vi="Charter, WBS, MS Project XML/PDF, RACI/Rủi ro, Ngân sách 60M, Trello, Báo cáo VNU-IS">Charter, WBS, MS Project XML/PDF, Risk/RACI, 60M Budget, Trello, VNU-IS Report</td></tr>
+            <tr><td><strong>TV2 (Kim Ngân)</strong></td><td>UI/UX &amp; Frontend</td><td>120h</td><td>14,400,000</td><td data-en="Luxury Boutique Theme, 4-Tier Search UI, Automated Invoice View, Front-Desk Dashboard" data-vi="Giao diện Luxury Boutique, Tìm kiếm 4 hạng, Hóa đơn Tự động, Bảng điều khiển Lễ tân">Luxury Boutique Theme, 4-Tier Search UI, Automated Invoice View, Front-Desk Dashboard</td></tr>
+            <tr><td><strong>TV3 (Quỳnh Hương)</strong></td><td>App Logic &amp; QA</td><td>120h</td><td>14,400,000</td><td data-en="Overlap Guard, VAT/Fee Calc, localStorage Seed (12 Rooms), GitHub Pages &amp; 8 QA Tests" data-vi="Logic Chống Đặt trùng, Tính VAT/Phí, Seed 12 Phòng, GitHub Pages &amp; 8 Test QA">Overlap Guard, VAT/Fee Calc, localStorage Seed (12 Rooms), GitHub Pages &amp; 8 QA Tests</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer"><span>Aurora Grand Hotel • INS3044</span><span>Time Target: 13:20 – 14:15</span></div>
+    </section>
+
+    <!-- SLIDE 14: Q&A -->
+    <section class="slide" data-note-en="14:15-15:00 — Thank the instructor &amp; panel, summarize 4 ZIP deliverables + GitHub Pages link, and open floor for Q&amp;A." data-note-vi="14:15-15:00 — Cảm ơn giảng viên &amp; hội đồng, nhắc lại 4 hạng mục trong gói nộp .ZIP + link GitHub Pages và mời đặt câu hỏi Q&amp;A.">
+      <div>
+        <div class="slide-header">
+          <span class="slide-tag" data-en="13 • Conclusion &amp; Q&amp;A" data-vi="13 • Kết Luận &amp; Hỏi Đáp (Q&amp;A)">13 • Conclusion &amp; Q&amp;A</span>
+          <span class="slide-num">14 / 14</span>
+        </div>
+        <div style="text-align:center; padding: 54px 20px;">
+          <span class="pill gold" data-en="READY FOR SUBMISSION" data-vi="SẴN SÀNG BẢO VỆ &amp; NỘP BÀI">READY FOR SUBMISSION</span>
+          <h1 class="hero-title" style="margin-top:16px;" data-en="Thank You &amp; Q&amp;A" data-vi="Trân Trọng Cảm Ơn &amp; Q&amp;A">Thank You &amp; Q&amp;A</h1>
+          <p style="font-size:1.05rem; color:var(--muted); max-width:720px; margin:12px auto 28px;" data-en="All 4 INS3044 deliverables (Final PMP Report PDF, MS Project Schedule, Browser Prototype, and Presentation Deck) are synchronized and ready." data-vi="Toàn bộ 4 hạng mục nộp bài INS3044 (Báo cáo PMP PDF, Lịch MS Project, Prototype chạy trình duyệt và Slide 15 phút) đã đồng bộ hoàn chỉnh.">
+            All 4 INS3044 deliverables (Final PMP Report PDF, MS Project Schedule, Browser Prototype, and Presentation Deck) are synchronized and ready.
+          </p>
+          <div class="card sage" style="max-width:680px; margin:0 auto;">
+            <strong>Aurora Grand Hotel</strong> • Số 1 Trịnh Văn Bô, Xuân Phương, Hà Nội • 4 Categories • 12 Rooms (<code>P101–P403</code>)
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Aurora Grand Hotel • INS3044</span><span>Time Target: 14:15 – 15:00</span></div>
+    </section>
+  </div>
+
+  <div class="notes-box" id="notesBox"></div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let idx = 0;
+    let lang = 'en';
+    let showNotes = false;
+
+    function render() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('slideCounter').textContent = `${idx + 1} / ${slides.length}`;
+      const active = slides[idx];
+      const note = active.getAttribute(lang === 'en' ? 'data-note-en' : 'data-note-vi') || '';
+      const nb = document.getElementById('notesBox');
+      nb.textContent = (lang === 'en' ? 'Speaker Note: ' : 'Gợi ý thuyết trình: ') + note;
+      nb.classList.toggle('show', showNotes);
+    }
+
+    function nextSlide() { idx = (idx + 1) % slides.length; render(); }
+    function prevSlide() { idx = (idx - 1 + slides.length) % slides.length; render(); }
+    function toggleNotes() { showNotes = !showNotes; render(); }
+    function toggleLang() {
+      lang = lang === 'en' ? 'vi' : 'en';
+      document.getElementById('langBtn').textContent = lang === 'en' ? 'Tiếng Việt' : 'English';
+      document.querySelectorAll('[data-en]').forEach((el) => {
+        const val = el.getAttribute(lang === 'en' ? 'data-en' : 'data-vi');
+        if (val) el.innerHTML = val;
+      });
+      render();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+      else if (e.key.toLowerCase() === 'n') { toggleNotes(); }
+    });
+    render();
+  </script>
+</body>
+</html>
